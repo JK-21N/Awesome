@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<!-- Awesome — الإصدار v5.1 (2026-12-11): نسيت كلمة المرور + زر الملاحظات (تيليجرام) -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Awesome — منصة طلاب الكلية لعرض الإنجازات، ومعرفة كيف بنى زملاؤك مشاريعهم، وتجربة وتقييم مشاريع التخرج قبل المناقشة.">
+<meta name="theme-color" content="#38bdf8">
+<title>Awesome | مجتمع الكلية</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👏</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1) Design Tokens
+   ========================================================= */
+:root{
+  --primary:#38bdf8;
+  --deep:#0284c7;
+  --glow:#7dd3fc;
+  --tint:#e0f2fe;
+  --bg:#f4faff;
+  --text:#0f172a;
+  --muted:#475569;
+  --soft:#64748b;
+  --surface:#ffffff;
+  --surface-2:#f8fcff;
+  --border:#dbeafe;
+  --dot:#cde7f8;
+  --mint:#0d9488;
+  --mint-tint:#ccfbf1;
+  --mint-border:#99f6e4;
+  --star:#f59e0b;
+  --danger:#e11d48;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05),0 2px 8px rgba(2,132,199,.06);
+  --shadow-md:0 8px 30px rgba(2,132,199,.12);
+  --shadow-lg:0 24px 60px rgba(2,132,199,.22);
+  --radius:20px;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --nav-bg:rgba(244,250,255,.72);
+}
+[data-theme="dark"]{
+  --bg:#07111f;
+  --text:#e6f4ff;
+  --muted:#a5b8cc;
+  --soft:#7d93ab;
+  --surface:#0d1b2e;
+  --surface-2:#10223a;
+  --border:#1c3553;
+  --dot:#13294245;
+  --tint:#0c2f4a;
+  --mint-tint:#0b3a37;
+  --mint-border:#135e57;
+  --mint:#5eead4;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow-md:0 8px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.5);
+  --nav-bg:rgba(7,17,31,.7);
+}
+
+/* =========================================================
+   2) Base
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"Cairo",system-ui,sans-serif;color:var(--text);
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);
+  background-size:22px 22px;
+  line-height:1.7;min-height:100vh;overflow-x:hidden;
+  transition:background-color .4s var(--ease),color .4s var(--ease);
+}
+body.locked{overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px;border-radius:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.container{width:min(1180px,100% - 32px);margin-inline:auto}
+mark{background:linear-gradient(transparent 55%,var(--glow) 55%);color:inherit;padding:0 2px;border-radius:3px}
+
+/* Cursor glow */
+.cursor-glow{
+  position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;
+  pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;
+  background:radial-gradient(circle,rgba(56,189,248,.22) 0%,rgba(125,211,252,.10) 35%,transparent 70%);
+  will-change:transform;
+}
+.cursor-glow.on{opacity:1}
+[data-theme="dark"] .cursor-glow{background:radial-gradient(circle,rgba(56,189,248,.16) 0%,rgba(2,132,199,.07) 40%,transparent 70%)}
+
+/* Ambient blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;z-index:0;pointer-events:none}
+.blob.b1{width:380px;height:380px;background:var(--glow);top:-120px;left:-100px;animation:float 14s ease-in-out infinite}
+.blob.b2{width:300px;height:300px;background:var(--tint);bottom:-80px;right:-60px;animation:float 18s ease-in-out infinite reverse}
+[data-theme="dark"] .blob{opacity:.12}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+
+main,header,footer{position:relative;z-index:1}
+
+/* =========================================================
+   3) Navbar
+   ========================================================= */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:var(--nav-bg);
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+.nav.scrolled{box-shadow:var(--shadow-md)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{
+  font-family:"Pacifico",cursive;font-size:1.9rem;line-height:1;direction:ltr;padding:6px 4px 10px;
+  background:linear-gradient(90deg,#0284c7,#38bdf8,#7dd3fc,#38bdf8,#0284c7);
+  background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;
+}
+@keyframes shine{to{background-position:250% 0}}
+.pill{
+  font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px;
+  background:var(--tint);color:var(--deep);border:1px solid var(--border);white-space:nowrap;
+}
+[data-theme="dark"] .pill{color:var(--glow)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
+  background:var(--surface);border:1px solid var(--border);font-size:1.1rem;
+  transition:transform .2s var(--spring),background .2s;
+}
+.icon-btn:hover{transform:translateY(-2px);background:var(--tint)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:14px;padding:11px 20px;font-weight:800;font-size:.95rem;
+  transition:transform .25s var(--spring),box-shadow .25s,background .25s,opacity .2s;
+  text-decoration:none;white-space:nowrap;
+}
+.btn:active{transform:scale(.96)}
+.btn-primary{
+  color:#fff;background:linear-gradient(135deg,var(--primary),var(--deep));
+  box-shadow:0 6px 20px rgba(2,132,199,.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(2,132,199,.45)}
+.btn-ghost{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{background:var(--tint)}
+.btn-mint{color:#fff;background:linear-gradient(135deg,#2dd4bf,#0d9488);box-shadow:0 6px 18px rgba(13,148,136,.3)}
+.btn-mint:hover{transform:translateY(-2px)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.kbd{font-family:ui-monospace,monospace;font-size:.72rem;padding:1px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--soft)}
+
+/* =========================================================
+   4) Hero + Stats
+   ========================================================= */
+.hero{padding:64px 0 28px;text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;
+  padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);
+  color:var(--deep);box-shadow:var(--shadow-sm);margin-bottom:18px;
+}
+[data-theme="dark"] .eyebrow{color:var(--glow)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h1{font-size:clamp(1.9rem,5vw,3.3rem);font-weight:900;line-height:1.35;margin:0 0 14px;letter-spacing:-.5px}
+.hero h1 .grad{background:linear-gradient(135deg,var(--primary),var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:clamp(1rem,2.2vw,1.15rem)}
+.hero-cta{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:38px auto 0;max-width:860px;
+}
+.stat{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 16px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px;text-align:start;
+  transition:transform .3s var(--spring),box-shadow .3s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.stat-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--tint);flex-shrink:0}
+.stat.mint .stat-ico{background:var(--mint-tint)}
+.stat-num{font-size:1.7rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat-label{font-size:.82rem;color:var(--soft);font-weight:600}
+.stat-num.bump{animation:bump .5s var(--spring)}
+@keyframes bump{40%{transform:scale(1.25);color:var(--deep)}}
+
+/* =========================================================
+   5) Toolbar
+   ========================================================= */
+.toolbar{
+  position:sticky;top:72px;z-index:40;margin-top:40px;padding:12px 0;
+  background:linear-gradient(var(--bg) 70%,transparent);
+}
+.toolbar-inner{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.filters::-webkit-scrollbar{display:none}
+.filter{
+  border:1px solid var(--border);background:var(--surface);border-radius:999px;
+  padding:8px 16px;font-weight:700;font-size:.9rem;white-space:nowrap;display:flex;align-items:center;gap:6px;
+  transition:all .25s var(--ease);
+}
+.filter:hover{border-color:var(--glow)}
+.filter[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.filter .count{font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--tint);color:var(--deep)}
+.filter[aria-pressed="true"] .count{background:rgba(255,255,255,.18);color:inherit}
+.search-wrap{display:flex;gap:8px;flex:1;min-width:260px;max-width:480px}
+.search{position:relative;flex:1}
+.search input{
+  width:100%;padding:11px 44px 11px 54px;border-radius:14px;border:1px solid var(--border);
+  background:var(--surface);outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.search input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(56,189,248,.18)}
+.search .s-ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--soft);pointer-events:none}
+.search .kbd{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+.select{
+  padding:10px 12px;border-radius:14px;border:1px solid var(--border);background:var(--surface);font-weight:700;font-size:.88rem;
+}
+
+/* =========================================================
+   6) Cards
+   ========================================================= */
+.results-meta{color:var(--soft);font-size:.88rem;margin:8px 0 14px;font-weight:600}
+.grid.no-anim .card{animation:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding-bottom:40px}
+.card{
+  --rx:0deg;--ry:0deg;--mx:50%;--my:50%;
+  position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-sm);
+  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;
+  animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--i,0) * 70ms);
+  overflow:hidden;isolation:isolate;
+}
+.card::before{ /* top accent line */
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  background:linear-gradient(90deg,var(--glow),var(--deep));opacity:.85;
+}
+.card.grad-card::before{background:linear-gradient(90deg,#5eead4,#0d9488)}
+.card::after{ /* spotlight glare */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:-1;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(125,211,252,.22),transparent 45%);
+}
+.card.tilting{transition:transform .08s linear,box-shadow .35s,border-color .35s}
+.card:hover{box-shadow:var(--shadow-lg);border-color:var(--glow)}
+.card:hover::after{opacity:1}
+.card.fresh{animation:rise .7s var(--ease) backwards,freshGlow 2.4s var(--ease) .3s}
+@keyframes freshGlow{0%,100%{box-shadow:var(--shadow-sm)}30%{box-shadow:0 0 0 4px var(--glow),var(--shadow-lg)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.97)}}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;
+  padding:5px 12px;border-radius:999px;border:1px solid;
+}
+.badge.ach{background:var(--tint);color:var(--deep);border-color:var(--border)}
+[data-theme="dark"] .badge.ach{color:var(--glow)}
+.badge.grad{background:var(--mint-tint);color:var(--mint);border-color:var(--mint-border)}
+.clap{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);
+  border-radius:999px;padding:5px 12px;font-weight:800;font-size:.88rem;position:relative;
+  transition:transform .2s var(--spring),background .2s,border-color .2s;
+}
+.clap:hover{border-color:var(--primary);background:var(--tint)}
+.clap.clapped{background:var(--tint);border-color:var(--primary);color:var(--deep)}
+[data-theme="dark"] .clap.clapped{color:var(--glow)}
+.clap .hand{display:inline-block;transition:transform .2s}
+.clap.pop{animation:clapPop .45s var(--spring)}
+.clap.pop .hand{animation:wiggle .45s}
+@keyframes clapPop{40%{transform:scale(1.18)}}
+@keyframes wiggle{25%{transform:rotate(-18deg)}75%{transform:rotate(14deg)}}
+.clap::after{
+  content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--primary);opacity:0;pointer-events:none;
+}
+.clap.pop::after{animation:ring .6s var(--ease)}
+@keyframes ring{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.6)}}
+.plus-one{
+  position:absolute;top:-6px;left:50%;font-size:.78rem;font-weight:900;color:var(--deep);pointer-events:none;
+  animation:floatUp .8s var(--ease) forwards;
+}
+@keyframes floatUp{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-26px)}}
+
+.card h3{margin:0;font-size:1.18rem;font-weight:800;line-height:1.5}
+.card .desc{
+  margin:0;color:var(--muted);font-size:.94rem;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:8px;direction:ltr;
+  background:var(--surface-2);border:1px dashed var(--border);color:var(--soft);
+  transition:all .2s;
+}
+button.tag:hover{border-style:solid;border-color:var(--primary);color:var(--deep)}
+.author{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--border)}
+.avatar{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+  font-weight:800;color:#fff;font-size:.95rem;box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--border);
+}
+.avatar.sm{width:32px;height:32px;font-size:.78rem}
+.author-info{min-width:0;flex:1}
+.author-name{font-weight:800;font-size:.92rem;line-height:1.3}
+.author-major{font-size:.78rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta-chips{display:flex;gap:10px;font-size:.8rem;color:var(--soft);font-weight:700}
+.meta-chips span{display:inline-flex;align-items:center;gap:3px}
+.card-actions{display:flex;gap:8px}
+.card-actions .btn{flex:1;padding:10px 14px;font-size:.9rem}
+.card-actions .icon-btn{width:44px;height:44px;flex-shrink:0}
+
+/* Empty state */
+.empty{text-align:center;padding:60px 20px;display:none}
+.empty.show{display:block;animation:rise .5s var(--ease)}
+.empty-ico{font-size:3rem;margin-bottom:6px}
+.empty h3{margin:0 0 6px}
+.empty p{color:var(--soft);margin:0 0 18px}
+
+/* =========================================================
+   7) Modal
+   ========================================================= */
+.overlay{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(15,23,42,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s;
+}
+.overlay.open{opacity:1;visibility:visible}
+.modal{
+  width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain;
+  background:var(--surface);border-radius:26px;box-shadow:var(--shadow-lg);border:1px solid var(--border);
+  transform:translateY(30px) scale(.92);opacity:0;transition:transform .5s var(--spring),opacity .3s;
+}
+.modal.wide{width:min(760px,100%)}
+.overlay.open .modal{transform:none;opacity:1}
+.modal-head{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 22px;background:var(--surface);border-bottom:1px solid var(--border);
+}
+.modal-head h2{margin:0;font-size:1.15rem;font-weight:900}
+.modal-body{padding:22px}
+.close-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);font-size:1.1rem;display:grid;place-items:center;transition:transform .2s var(--spring)}
+.close-btn:hover{transform:rotate(90deg);background:var(--tint)}
+
+/* Form */
+.field{margin-bottom:16px}
+.field label,.field .label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
+.field .hint{font-weight:500;color:var(--soft);font-size:.78rem}
+.input,.textarea{
+  width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);
+  outline:none;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.input:focus,.textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(56,189,248,.16);background:var(--surface)}
+.input.invalid,.textarea.invalid{border-color:var(--danger);box-shadow:0 0 0 4px rgba(225,29,72,.12)}
+.textarea{resize:vertical;min-height:110px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.counter{font-size:.75rem;color:var(--soft);text-align:left;margin-top:4px;font-variant-numeric:tabular-nums}
+.counter.warn{color:var(--danger)}
+.err{color:var(--danger);font-size:.78rem;margin-top:4px;min-height:1em;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{
+  display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:16px;border:2px solid var(--border);
+  background:var(--surface-2);cursor:pointer;transition:all .25s var(--ease);margin:0;
+}
+.seg label:hover{border-color:var(--glow)}
+.seg .s-emoji{font-size:1.5rem;line-height:1}
+.seg strong{display:block;font-size:.92rem}
+.seg small{color:var(--soft);font-weight:500;font-size:.76rem;line-height:1.5;display:block}
+.seg input:checked + label{border-color:var(--primary);background:var(--tint);box-shadow:0 0 0 4px rgba(56,189,248,.15)}
+.seg input[value="graduation"]:checked + label{border-color:#2dd4bf;background:var(--mint-tint);box-shadow:0 0 0 4px rgba(45,212,191,.15)}
+.seg input:focus-visible + label{outline:3px solid var(--glow)}
+.form-actions{display:flex;gap:10px;justify-content:flex-start;margin-top:8px}
+
+/* Details */
+.d-hero{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.d-hero h3{margin:0;font-size:1.45rem;font-weight:900;line-height:1.45}
+.d-desc{white-space:pre-line;color:var(--muted);margin:0}
+.d-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.section{margin-top:22px;padding:18px;border-radius:20px;border:1px solid var(--border);background:var(--surface-2)}
+.section.mint{border-color:var(--mint-border);background:linear-gradient(180deg,var(--mint-tint),var(--surface-2) 70%)}
+.section h4{margin:0 0 4px;font-size:1.05rem;font-weight:900}
+.section .sub{margin:0 0 14px;color:var(--soft);font-size:.85rem}
+.inline-form{display:flex;flex-direction:column;gap:10px}
+.inline-form .row{gap:10px}
+.thread{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;animation:rise .4s var(--ease) backwards}
+.q-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.q-head .who{font-weight:800;font-size:.88rem}
+.q-head .when{color:var(--soft);font-size:.75rem}
+.q p{margin:0;font-size:.93rem}
+.reply{
+  margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--tint);border-inline-start:3px solid var(--primary);font-size:.9rem;
+}
+.reply .owner-tag{font-size:.72rem;font-weight:900;color:var(--deep);display:block;margin-bottom:2px}
+[data-theme="dark"] .reply .owner-tag{color:var(--glow)}
+.reply-btn{background:none;border:0;color:var(--deep);font-weight:800;font-size:.8rem;padding:6px 0 0}
+[data-theme="dark"] .reply-btn{color:var(--glow)}
+.reply-form{display:none;gap:8px;margin-top:10px}
+.reply-form.open{display:flex}
+.reply-form .input{padding:8px 12px}
+.muted-note{color:var(--soft);font-size:.85rem;text-align:center;padding:10px}
+
+/* Stars */
+.stars{display:flex;gap:4px;direction:ltr;justify-content:flex-end}
+.star-btn{background:none;border:0;font-size:1.8rem;line-height:1;padding:2px;color:#cbd5e1;transition:transform .2s var(--spring),color .15s}
+.star-btn.on{color:var(--star)}
+.star-btn:hover{transform:scale(1.2)}
+.rating-summary{display:flex;gap:18px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.avg{text-align:center;min-width:90px}
+.avg-num{font-size:2.4rem;font-weight:900;line-height:1}
+.avg-stars{color:var(--star);letter-spacing:2px;font-size:.95rem}
+.avg-count{font-size:.75rem;color:var(--soft)}
+.bars{flex:1;min-width:180px;display:flex;flex-direction:column;gap:4px}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--soft);font-weight:700}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f59e0b);border-radius:inherit;transition:width .8s var(--ease)}
+.review-stars{color:var(--star);font-size:.85rem;letter-spacing:1px}
+
+/* =========================================================
+   8) Toast + Confetti + Footer
+   ========================================================= */
+.toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.toast{
+  display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;
+  background:var(--text);color:var(--bg);font-weight:700;font-size:.9rem;box-shadow:var(--shadow-lg);
+  animation:toastIn .45s var(--spring);
+}
+.toast.out{animation:toastOut .3s var(--ease) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.9)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(12px) scale(.95)}}
+.confetti{position:fixed;top:40%;left:50%;width:10px;height:14px;border-radius:3px;z-index:300;pointer-events:none;animation:confetti 1.3s var(--ease) forwards}
+@keyframes confetti{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--soft);font-size:.88rem;text-align:center}
+footer .logo{font-size:1.3rem}
+.to-top{
+  position:fixed;bottom:22px;left:22px;z-index:60;opacity:0;transform:translateY(20px);pointer-events:none;
+  transition:all .35s var(--spring);box-shadow:var(--shadow-md);
+}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+
+/* =========================================================
+   8.5) Auth, Ownership & Delete
+   ========================================================= */
+[hidden]{display:none!important}
+#authArea{display:flex;align-items:center}
+.user-menu{position:relative}
+.user-btn{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 12px;height:42px;border-radius:14px;border:1px solid var(--border);background:var(--surface);font-weight:800;font-size:.88rem;transition:background .2s}
+.user-btn:hover{background:var(--tint)}
+.user-btn .avatar{box-shadow:none}
+.dropdown{
+  position:absolute;top:calc(100% + 8px);left:0;min-width:240px;z-index:60;
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);padding:6px;
+  opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top left;transition:all .25s var(--spring);
+}
+.user-menu.open .dropdown{opacity:1;visibility:visible;transform:none}
+.dd-head{display:flex;flex-direction:column;padding:10px 12px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.dd-head small{color:var(--soft);font-size:.76rem}
+.dropdown button{display:flex;width:100%;align-items:center;gap:8px;padding:9px 12px;border:0;background:none;border-radius:10px;font-weight:700;font-size:.9rem;text-align:start}
+.dropdown button:hover{background:var(--tint)}
+.dropdown .danger{color:var(--danger)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:4px;margin-bottom:18px}
+.tab{border:0;background:none;padding:9px;border-radius:10px;font-weight:800;color:var(--soft);transition:all .25s}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+#authForm:not([data-mode="signup"]) .signup-only{display:none}
+#authForm:not([data-mode="login"]) .login-only{display:none}
+#authForm:not([data-mode="forgot"]) .forgot-only{display:none}
+#authForm:not([data-mode="reset"]) .reset-only{display:none}
+#authForm:not([data-mode="signup"]):not([data-mode="reset"]) .new-pass-hint{display:none}
+#authForm[data-mode="reset"] .email-field,#authForm[data-mode="forgot"] .pass-field{display:none}
+.forgot-link{font-size:.82rem;margin-top:8px;display:inline-block}
+.forgot-only{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+/* Feedback (Telegram) */
+.beta-bar{position:relative;z-index:1;background:linear-gradient(90deg,var(--tint),var(--surface));border-bottom:1px solid var(--border);font-size:.88rem;font-weight:700}
+.beta-bar .container{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 40px;text-align:center;flex-wrap:wrap;position:relative}
+.beta-bar a{color:var(--deep);font-weight:900;white-space:nowrap}
+[data-theme="dark"] .beta-bar a{color:var(--glow)}
+.beta-close{position:absolute;left:0;top:50%;transform:translateY(-50%);border:0;background:none;font-size:1rem;opacity:.55;padding:6px 10px;border-radius:8px}
+.beta-close:hover{opacity:1;background:var(--surface)}
+.feedback-fab{
+  position:fixed;bottom:22px;right:22px;z-index:60;display:inline-flex;align-items:center;gap:8px;
+  padding:12px 18px;border-radius:999px;text-decoration:none;color:#fff;font-weight:800;font-size:.92rem;
+  background:linear-gradient(135deg,#37bbfe,#1d93d2);box-shadow:0 10px 28px rgba(29,147,210,.45);
+  transition:transform .25s var(--spring),box-shadow .25s;animation:fabIn .6s var(--spring) 1s backwards;
+}
+.feedback-fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 34px rgba(29,147,210,.55)}
+.feedback-fab .fab-ico{font-size:1.15rem;line-height:1}
+@keyframes fabIn{from{opacity:0;transform:translateY(30px) scale(.8)}}
+.foot-feedback{display:inline-block;margin-top:8px;font-weight:800;color:var(--deep)}
+[data-theme="dark"] .foot-feedback{color:var(--glow)}
+@media (max-width:760px){
+  .feedback-fab{padding:0;width:54px;height:54px;justify-content:center;bottom:18px;right:16px}
+  .feedback-fab .fab-text{display:none}
+  .feedback-fab .fab-ico{font-size:1.45rem}
+  .toasts{bottom:86px}
+  .beta-bar{font-size:.8rem}
+}
+.pass-wrap{position:relative}
+.pass-wrap .input{padding-left:44px}
+.pass-toggle{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:1rem;opacity:.6}
+.pass-toggle:hover{opacity:1}
+.auth-msg{background:var(--tint);border:1px solid var(--border);color:var(--deep);padding:10px 14px;border-radius:12px;font-weight:700;font-size:.88rem;margin-bottom:14px}
+[data-theme="dark"] .auth-msg{color:var(--glow)}
+.auth-switch{text-align:center;font-size:.88rem;color:var(--soft);margin:14px 0 0}
+.link-btn{background:none;border:0;color:var(--deep);font-weight:800;padding:0;text-decoration:underline}
+[data-theme="dark"] .link-btn{color:var(--glow)}
+.demo-note{font-size:.76rem;color:var(--soft);text-align:center;margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--border)}
+.as-user{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--tint);border:1px solid var(--border);margin-bottom:16px;font-size:.85rem}
+.as-user strong{display:block;font-size:.92rem}
+.you{font-size:.66rem;font-weight:900;padding:1px 8px;border-radius:99px;background:var(--deep);color:#fff;margin-inline-start:6px;vertical-align:middle}
+.btn-danger{color:#fff;background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:0 6px 18px rgba(225,29,72,.3)}
+.btn-danger:hover{transform:translateY(-2px)}
+.btn-danger-ghost{background:var(--surface);border:1px solid #fecdd3;color:var(--danger)}
+.btn-danger-ghost:hover{background:#fff1f2}
+.icon-btn.del:hover{background:#fff1f2;border-color:#fecdd3}
+[data-theme="dark"] .btn-danger-ghost{border-color:#4c1d2b}
+[data-theme="dark"] .btn-danger-ghost:hover,[data-theme="dark"] .icon-btn.del:hover,[data-theme="dark"] .mini-del:hover{background:#2a0f18}
+.mini-del{margin-inline-start:auto;border:0;background:none;font-size:.85rem;opacity:.45;padding:4px 6px;border-radius:8px;transition:opacity .2s,background .2s}
+.mini-del:hover{opacity:1;background:#fff1f2}
+.login-prompt{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;border-radius:14px;border:1px dashed var(--border);background:var(--surface);font-weight:700;font-size:.9rem}
+.card.removing{opacity:0!important;transform:scale(.9)!important;transition:all .35s var(--ease)!important}
+.modal.confirm{width:min(400px,100%)}
+.confirm-ico{font-size:2.6rem;margin-bottom:4px}
+#cTitle{margin:0 0 6px;font-size:1.2rem;font-weight:900}
+#cText{color:var(--muted);margin:0 0 18px}
+.waiting{font-size:.78rem;color:var(--soft);margin-top:6px}
+@media (max-width:440px){.user-first{display:none}}
+/* Admin */
+.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.badge.pin{background:#fef3c7;color:#b45309;border-color:#fde68a}
+[data-theme="dark"] .badge.pin{background:#3a2a06;color:#fbbf24;border-color:#5c4210}
+.card.pinned{border-color:#fcd34d}
+.admin-tag{font-size:.66rem;font-weight:900;padding:1px 8px;border-radius:99px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;margin-inline-start:6px;vertical-align:middle;white-space:nowrap}
+.dd-head .admin-tag{align-self:flex-start;margin:6px 0 0}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.a-stat{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:12px;text-align:center}
+.a-stat b{display:block;font-size:1.5rem;font-weight:900;line-height:1.25;font-variant-numeric:tabular-nums}
+.a-stat span{font-size:.78rem;color:var(--soft);font-weight:700}
+.adm-list{display:flex;flex-direction:column;gap:8px}
+.adm-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.adm-main{flex:1;min-width:0}
+.adm-title{font-weight:800;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-sub{font-size:.76rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-row .icon-btn{width:36px;height:36px;font-size:.95rem;flex-shrink:0}
+@media (max-width:760px){.admin-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* =========================================================
+   9) Responsive + Motion prefs
+   ========================================================= */
+@media (max-width:760px){
+  .stats{grid-template-columns:1fr;max-width:420px}
+  .stat{padding:14px}
+  .grid{grid-template-columns:1fr}
+  .row,.seg{grid-template-columns:1fr}
+  .search-wrap{max-width:none;min-width:100%}
+  .search .kbd{display:none}
+  .search input{padding-left:14px}
+  .modal{max-height:calc(100vh - 16px);border-radius:24px 24px 0 0}
+  .overlay{align-items:flex-end;padding:8px 0 0}
+  .modal{transform:translateY(100%)}
+  .hero{padding-top:40px}
+}
+@media (max-width:440px){
+  .pill{display:none}
+  .btn-cta-text{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- ================= Header ================= -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#" aria-label="Awesome الصفحة الرئيسية">
+      <span class="logo">Awesome</span>
+      <span class="pill">🎓 مجتمع الكلية</span>
+    </a>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">🌙</button>
+      <div id="authArea"></div>
+      <button class="btn btn-primary" data-open-add>
+        <span aria-hidden="true">＋</span><span class="btn-cta-text">أضف إنجازك</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="beta-bar" id="betaBar" hidden>
+  <div class="container">
+    <span>🚧 هذه النسخة الأولى من الموقع — لاحظت مشكلة أو عندك فكرة؟</span>
+    <a href="#" data-feedback target="_blank" rel="noopener noreferrer">💬 راسلنا على تيليجرام</a>
+    <button class="beta-close" id="betaClose" aria-label="إخفاء الشريط">✕</button>
+  </div>
+</div>
+
+<main>
+  <!-- ================= Hero ================= -->
+  <section class="hero container">
+    <span class="eyebrow"><span class="live-dot"></span> منصة طلابية حيّة ومفتوحة للجميع</span>
+    <h1>اعرض إنجازك، تعلّم من زملائك،<br><span class="grad">وجرّب مشاريع التخرج قبل المناقشة</span></h1>
+    <p>مساحة واحدة تحتفي بإبداعات طلاب الكلية: شارك مشاريعك وإنجازاتك، اسأل زملاءك، وساعد طلاب التخرج باختبار مشاريعهم وتقييمها بملاحظات بنّاءة قبل التسليم النهائي.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" data-open-add>＋ شارك إنجازك الآن</button>
+      <button class="btn btn-ghost" data-jump-filter="graduation">🎓 ساعد في تقييم مشروع تخرج</button>
+    </div>
+
+    <div class="stats" role="list" aria-label="إحصائيات المنصة">
+      <div class="stat" role="listitem">
+        <div class="stat-ico">🚀</div>
+        <div><div class="stat-num" id="statTotal">0</div><div class="stat-label">مشروع وإنجاز</div></div>
+      </div>
+      <div class="stat mint" role="listitem">
+        <div class="stat-ico">🧪</div>
+        <div><div class="stat-num" id="statGrad">0</div><div class="stat-label">مشروع تخرج مفتوح للتجربة</div></div>
+      </div>
+      <div class="stat" role="listitem">
+        <div class="stat-ico">👏</div>
+        <div><div class="stat-num" id="statClaps">0</div><div class="stat-label">Awesome</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Toolbar ================= -->
+  <div class="toolbar" id="feed">
+    <div class="container toolbar-inner">
+      <div class="filters" role="group" aria-label="تصفية المشاريع">
+        <button class="filter" data-filter="all" aria-pressed="true">الكل <span class="count" data-count="all">0</span></button>
+        <button class="filter" data-filter="achievement" aria-pressed="false">🏆 إنجازات وأعمال <span class="count" data-count="achievement">0</span></button>
+        <button class="filter" data-filter="graduation" aria-pressed="false">🎓 مشاريع تخرج للتقييم <span class="count" data-count="graduation">0</span></button>
+        <button class="filter" id="mineFilter" data-filter="mine" aria-pressed="false" hidden>👤 مشاريعي <span class="count" data-count="mine">0</span></button>
+      </div>
+      <div class="search-wrap">
+        <label class="search">
+          <span class="sr-only">ابحث في المشاريع</span>
+          <span class="s-ico" aria-hidden="true">🔍</span>
+          <input type="search" id="search" placeholder="ابحث بالعنوان، الاسم، التخصص، الوسوم..." autocomplete="off">
+          <span class="kbd" aria-hidden="true">/</span>
+        </label>
+        <select class="select" id="sort" aria-label="ترتيب المشاريع">
+          <option value="new">الأحدث</option>
+          <option value="claps">الأكثر تصفيقاً</option>
+          <option value="talk">الأكثر نقاشاً</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Grid ================= -->
+  <section class="container">
+    <div class="results-meta" id="resultsMeta" aria-live="polite"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <div class="empty-ico">🔭</div>
+      <h3 id="emptyTitle">ما لقينا شي يطابق بحثك</h3>
+      <p id="emptyText">جرّب كلمات أخرى، أو كن أول من يضيف مشروعاً في هذا المجال!</p>
+      <button class="btn btn-ghost" id="resetBtn">إعادة ضبط البحث</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div><span class="logo">Awesome</span></div>
+    صُنع بحب لطلاب الكلية 💙 — شارك، اسأل، قيّم، وألهم غيرك.
+    <div><a class="foot-feedback" href="#" data-feedback target="_blank" rel="noopener noreferrer" hidden>💬 أرسل ملاحظاتك واقتراحاتك على تيليجرام</a></div>
+    <div id="appVersion" style="margin-top:6px;font-size:.75rem;opacity:.7"></div>
+  </div>
+</footer>
+
+<button class="icon-btn to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+<a class="feedback-fab" href="#" data-feedback target="_blank" rel="noopener noreferrer" hidden aria-label="أرسل ملاحظاتك على تيليجرام" title="أرسل ملاحظاتك على تيليجرام">
+  <span class="fab-ico" aria-hidden="true">💬</span><span class="fab-text">أرسل ملاحظاتك</span>
+</a>
+
+<!-- ================= Add Modal ================= -->
+<div class="overlay" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="addTitle">✨ أضف إنجازك</h2>
+      <button class="close-btn" data-close aria-label="إغلاق">✕</button>
+    </div>
+    <form class="modal-body" id="addForm" novalidate>
+      <div class="field">
+        <span class="label">نوع المشاركة</span>
+        <div class="seg">
+          <input type="radio" name="category" id="catA" value="achievement" checked>
+          <label for="catA"><span class="s-emoji">🏆</span><span><strong>إنجاز أو مشروع مادة</strong><small>شارك عملاً أنجزته وألهم زملاءك</small></span></label>
+          <input type="radio" name="category" id="catG" value="graduation">
+          <label for="catG"><span class="s-emoji">🎓</span><span><strong>مشروع تخرج للتقييم</strong><small>اطلب تجربة وملاحظات قبل المناقشة</small></span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fTitle">عنوان المشروع *</label>
+        <input class="input" id="fTitle" name="title" maxlength="80" placeholder="مثال: تطبيق لتنظيم جداول المذاكرة">
+        <div class="err" data-err="title"></div>
+      </div>
+      <div class="as-user" id="asUser"></div>
+      <datalist id="majors">
+        <option value="هندسة برمجيات"><option value="الأمن السيبراني"><option value="تقنيات الأنترنت">
+        <option value="الذكاء الاصطناعي"><option value="الشبكات"><option value="الحوسبة السحابية">
+      </datalist>
+      <div class="field">
+        <label for="fTags">الوسوم <span class="hint">(اختياري، افصل بينها بفاصلة)</span></label>
+        <input class="input" id="fTags" name="tags" placeholder="Web, AI, Unity, UI/UX" dir="ltr" style="text-align:right">
+      </div>
+      <div class="field">
+        <label for="fDesc">الوصف *</label>
+        <textarea class="textarea" id="fDesc" name="description" maxlength="800" placeholder="احكِ عن فكرة المشروع، المشكلة اللي يحلها، والتقنيات اللي استخدمتها..."></textarea>
+        <div class="counter" id="descCounter">0 / 800</div>
+        <div class="err" data-err="description"></div>
+      </div>
+      <div class="field">
+        <label for="fUrl">رابط التجربة أو الكود <span class="hint">(اختياري)</span></label>
+        <input class="input" id="fUrl" name="url" type="url" dir="ltr" placeholder="https://github.com/username/project">
+        <div class="err" data-err="url"></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">🚀 انشر المشروع</button>
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= Details Modal ================= -->
+<div class="overlay" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h2 id="dTitle">تفاصيل المشروع</h2>
+      <button class="close-btn" data-close aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body" id="detailsBody"></div>
+  </div>
+</div>
+
+<!-- ================= Auth Modal ================= -->
+<div class="overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal" style="width:min(460px,100%)">
+    <div class="modal-head">
+      <h2 id="authTitle">مرحباً بك في <span class="logo" style="font-size:1.25rem">Awesome</span></h2>
+      <button class="close-btn" data-close aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-msg" id="authMsg" hidden></div>
+      <div class="tabs" role="tablist" id="authTabs">
+        <button type="button" role="tab" class="tab" data-auth-tab="login" aria-selected="true">تسجيل الدخول</button>
+        <button type="button" role="tab" class="tab" data-auth-tab="signup" aria-selected="false">إنشاء حساب</button>
+      </div>
+      <form id="authForm" data-mode="login" novalidate>
+        <div class="signup-only">
+          <div class="field"><label for="aName">الاسم الكامل</label><input class="input" id="aName" name="name" maxlength="40" autocomplete="name" placeholder="مثال: سارة العبيدي"></div>
+<div class="field">
+  <label for="aMajor">التخصص</label>
+  <select class="input" id="aMajor" name="major">
+    <option value="">اختاري تخصصك...</option>
+    <option value="هندسة البرمجيات">هندسة البرمجيات</option>
+    <option value="الأمن السيبراني">الأمن السيبراني</option>
+    <option value="الشبكات">الشبكات</option>
+    <option value="الحوسبة السحابية">الحوسبة السحابية</option>
+    <option value="تقنيات الإنترنت">تقنيات الإنترنت</option>
+    <option value="عام">عام (لم أتخصص بعد)</option>
+  </select>
+</div>
+        </div>
+        <p class="forgot-only">اكتب إيميلك المسجّل، ونرسل لك رابطاً تختار منه كلمة مرور جديدة.</p>
+        <div class="field email-field">
+          <label for="aEmail">البريد الإلكتروني</label>
+          <input class="input" id="aEmail" name="email" type="email" dir="ltr" autocomplete="email" placeholder="name@university.edu">
+        </div>
+        <div class="field pass-field">
+          <label for="aPass" id="passLabel">كلمة المرور</label>
+          <div class="pass-wrap">
+            <input class="input" id="aPass" name="password" type="password" dir="ltr" autocomplete="current-password">
+            <button type="button" class="pass-toggle" data-pass-toggle aria-label="إظهار كلمة المرور">👁</button>
+          </div>
+          <div class="new-pass-hint" style="font-size:.78rem;color:var(--soft);margin-top:4px">6 أحرف على الأقل</div>
+          <button type="button" class="link-btn forgot-link login-only" data-auth-tab="forgot">نسيت كلمة المرور؟</button>
+        </div>
+        <div class="field reset-only">
+          <label for="aPass2">أعد كتابة كلمة المرور الجديدة</label>
+          <input class="input" id="aPass2" name="password2" type="password" dir="ltr" autocomplete="new-password">
+        </div>
+        <div class="err" id="authErr" role="alert"></div>
+        <button class="btn btn-primary" type="submit" style="width:100%" id="authSubmit">دخول</button>
+        <p class="auth-switch" id="authSwitch"></p>
+      </form>
+      <p class="demo-note" id="demoNote">🔒 نسخة تجريبية: الحسابات محفوظة في متصفحك فقط إلى حين ربط الموقع بقاعدة بيانات حقيقية.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Admin Modal ================= -->
+<div class="overlay" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h2 id="adminTitle">🛡️ لوحة الإدارة</h2>
+      <button class="close-btn" data-close aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body" id="adminBody"></div>
+  </div>
+</div>
+
+<!-- ================= Confirm Modal ================= -->
+<div class="overlay" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="cTitle" aria-describedby="cText">
+  <div class="modal confirm">
+    <div class="modal-body" style="text-align:center">
+      <div class="confirm-ico">🗑️</div>
+      <h2 id="cTitle"></h2>
+      <p id="cText"></p>
+      <div class="form-actions" style="justify-content:center">
+        <button class="btn btn-danger" id="cOk">نعم، احذف</button>
+        <button class="btn btn-ghost" data-close data-autofocus>إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js"></script>
+<script>
+/* =========================================================
+   ⚙️ إعدادات قاعدة البيانات (Supabase)
+   الصق هنا بيانات مشروعك من: Project Settings ← API Keys / Data API
+   لو تركتها فاضية، الموقع يشتغل بالوضع التجريبي (التخزين في المتصفح).
+   ========================================================= */
+const APP_VERSION = 'v5.1';                          // رقم الإصدار (يظهر أسفل الموقع)
+const FEEDBACK_TELEGRAM = 'KIRA_JKK';  // 💬 اسم مستخدمك في تيليجرام بدون @ (مثال: awesome_support)
+const SUPABASE_URL = 'https://jyldbhiheyztwpwuqtkm.supabase.co';            // مثال: https://abcdefgh.supabase.co
+const SUPABASE_KEY = 'sb_publishable_8rRuGt_OgAi8lIZxtqtoBQ_vKfP7aZw'; // يبدأ بـ sb_publishable_ (أو anon key القديم)
+
+// 🛡️ صلاحيات الإدارة في الوضع التجريبي فقط (بدون قاعدة بيانات):
+// أي حساب يسجّل بأحد هذه الإيميلات يصير مشرفاً.
+// مع Supabase تُحدَّد الإدارة من جدول admins في قاعدة البيانات (الطريقة الآمنة).
+const DEMO_ADMIN_EMAILS = ['admin@awesome.edu'];
+
+/* =========================================================
+   DATA LAYER
+   كل التعامل مع البيانات معزول هنا. لربط Supabase أو Firebase لاحقاً
+   استبدل محتوى هذه الدوال فقط (كلها async) وباقي التطبيق يشتغل كما هو.
+   ========================================================= */
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+const LocalDataStore = (() => {
+  const KEY = 'awesome:projects:v2';
+  const CLAPS_KEY = 'awesome:myclaps:v1';
+  const DAY = 864e5, now = Date.now();
+
+  const SEED = [
+    {
+      id: 'p-murshid', category: 'graduation',
+      title: 'مُرشد — مساعد ذكي يوجّه طلاب السنة الأولى',
+      name: 'سارة العبيدي', major: 'هندسة برمجيات',
+      tags: ['AI', 'Web', 'NLP'],
+      description: 'شات بوت يجاوب على أسئلة الطلاب الجدد عن اللوائح، الجداول، والمقررات باللغة العربية، معتمد على نموذج لغوي مع قاعدة معرفة مبنية من دليل الكلية.\n\nأحتاج منكم تجربوه وتحاولوا "تلخبطوه" بأسئلة غريبة أو باللهجة العامية، وتكتبوا لي أي إجابة غلط أو بطء في الرد قبل المناقشة.',
+      url: 'https://github.com/', applause: 47, ownerId: 'seed-sara', createdAt: now - 1 * DAY,
+      questions: [
+        { id: uid(), author: 'أحمد', text: 'كيف جهزتي قاعدة المعرفة؟ نسختي الدليل يدوياً ولا فيه طريقة أوتوماتيكية؟', createdAt: now - 0.6 * DAY,
+          reply: { text: 'حولت ملفات PDF لنصوص بسكربت بايثون، قسمتها لفقرات، وخزنتها في قاعدة بيانات Vectors عشان البحث يكون بالمعنى مش بالكلمة.', createdAt: now - 0.4 * DAY } },
+        { id: uid(), author: 'نور', text: 'هل يفهم اللهجة الليبية؟ 😄', createdAt: now - 0.2 * DAY, reply: null }
+      ],
+      reviews: [
+        { id: uid(), author: 'محمد', rating: 5, text: 'سريع جداً وجاوب على سؤال الانسحاب من المقرر بدقة. اقتراح: زيدي زر لنسخ الإجابة.', createdAt: now - 0.5 * DAY },
+        { id: uid(), author: 'هبة', rating: 4, text: 'لما سألته عن مواعيد الامتحانات أعطاني تاريخ السنة الماضية. ممكن تضيفي تاريخ آخر تحديث للمعلومة.', createdAt: now - 0.3 * DAY }
+      ]
+    },
+    {
+      id: 'p-algo-game', category: 'achievement',
+      title: 'لعبة «رحلة الخوارزميات» — المركز الأول في هاكاثون الكلية',
+      name: 'يوسف الترهوني', major: 'علوم الحاسوب',
+      tags: ['Unity', 'GameDev', 'C#'],
+      description: 'لعبة تعليمية ثنائية الأبعاد تشرح خوارزميات الترتيب والبحث بطريقة تفاعلية: كل مرحلة جزيرة، وتحل ألغازها بتطبيق الخوارزمية خطوة بخطوة.\n\nبدأت كمشروع لمادة هياكل البيانات، وطورناها خلال 48 ساعة في هاكاثون الكلية وفازت بالمركز الأول 🏆',
+      url: 'https://itch.io/', applause: 89, ownerId: 'seed-yousef', createdAt: now - 4 * DAY,
+      questions: [
+        { id: uid(), author: 'ريم', text: 'كيف سويت الأنيميشن حق تبديل العناصر في الـ Bubble Sort؟', createdAt: now - 3 * DAY,
+          reply: { text: 'استخدمت DOTween في Unity، كل تبديل عبارة عن حركة قوس بسيطة لمدة 0.3 ثانية مع صوت خفيف. سهلة جداً وتعطي إحساس ممتع.', createdAt: now - 2.8 * DAY } }
+      ],
+      reviews: []
+    },
+    {
+      id: 'p-halls', category: 'graduation',
+      title: 'نظام حجز القاعات والمعامل الذكي',
+      name: 'مريم الزوي', major: 'نظم المعلومات',
+      tags: ['Web', 'UI/UX', 'Laravel'],
+      description: 'نظام ويب يسمح لأعضاء هيئة التدريس والأندية الطلابية بحجز القاعات والمعامل، مع عرض التوفر بشكل مرئي، ومنع التعارض تلقائياً، وإرسال تنبيهات قبل الموعد.\n\nأبي ملاحظاتكم على سهولة الاستخدام خصوصاً من الجوال، وأي حالة تقدرون تحجزون فيها نفس القاعة مرتين 👀',
+      url: 'https://github.com/', applause: 31, ownerId: 'seed-mariam', createdAt: now - 2 * DAY,
+      questions: [],
+      reviews: [
+        { id: uid(), author: 'عمر', rating: 4, text: 'الواجهة نظيفة، بس في الجوال الجدول الأسبوعي يطلع صغير شوي ويحتاج تكبير.', createdAt: now - 1.5 * DAY }
+      ]
+    }
+  ];
+
+  const read = () => {
+    try { const raw = localStorage.getItem(KEY); if (raw) { const d = JSON.parse(raw); if (Array.isArray(d)) return d; } } catch (e) {}
+    return structuredClone(SEED);
+  };
+  let cache = read();
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) {} };
+  const find = id => cache.find(p => p.id === id);
+
+  // تصفيقات كل عضو محفوظة باسم حسابه
+  let myClaps = {};
+  const clapsKey = () => `${CLAPS_KEY}:${LocalAuthStore.current()?.id || 'guest'}`;
+  const persistClaps = () => { try { localStorage.setItem(clapsKey(), JSON.stringify(myClaps)); } catch (e) {} };
+
+  return {
+    async syncUser() {
+      try { myClaps = JSON.parse(localStorage.getItem(clapsKey())) || {}; } catch (e) { myClaps = {}; }
+    },
+    MAX_CLAPS: 10,
+    async list() { return cache; },
+    async get(id) { return find(id); },
+    async add(data, user) {
+      const p = { id: uid(), applause: 0, createdAt: Date.now(), questions: [], reviews: [], ...data,
+                  ownerId: user.id, name: user.name, major: user.major };
+      cache.unshift(p); persist(); return p;
+    },
+    async clap(id) {
+      const p = find(id); if (!p) return null;
+      if (!LocalAuthStore.current()) throw new Error('سجّل دخولك أولاً عشان تصفّق');
+      const mine = myClaps[id] || 0;
+      if (mine >= this.MAX_CLAPS) return { project: p, limited: true };
+      p.applause++; myClaps[id] = mine + 1; persist(); persistClaps();
+      return { project: p, limited: false };
+    },
+    myClapsFor(id) { return myClaps[id] || 0; },
+    async addQuestion(id, { author, authorId, text }) {
+      const p = find(id); const q = { id: uid(), author, authorId, text, createdAt: Date.now(), reply: null };
+      p.questions.push(q); persist(); return q;
+    },
+    async addReply(id, qid, text) {
+      const q = find(id).questions.find(x => x.id === qid);
+      q.reply = { text, createdAt: Date.now() }; persist(); return q;
+    },
+    async addReview(id, { author, authorId, rating, text }) {
+      const p = find(id); const r = { id: uid(), author, authorId, rating, text, createdAt: Date.now() };
+      p.reviews.unshift(r); persist(); return r;
+    },
+    async removeProject(id) {
+      cache = cache.filter(p => p.id !== id); delete myClaps[id]; persist(); persistClaps();
+    },
+    async removeQuestion(id, qid) {
+      const p = find(id); p.questions = p.questions.filter(q => q.id !== qid); persist();
+    },
+    async removeReview(id, rid) {
+      const p = find(id); p.reviews = p.reviews.filter(r => r.id !== rid); persist();
+    },
+    async togglePin(id) {
+      const p = find(id); p.pinned = !p.pinned; persist(); return p;
+    },
+    adminIds() { return LocalAuthStore.adminIds(); }
+  };
+})();
+
+/* =========================================================
+   AUTH LAYER (تجريبي محلي)
+   عند الربط بـ Supabase: استبدل signUp/signIn/signOut بـ
+   supabase.auth.signUp / signInWithPassword / signOut، وcurrent() بالجلسة.
+   ========================================================= */
+const LocalAuthStore = (() => {
+  const USERS = 'awesome:users:v1', SESSION = 'awesome:session:v1';
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let users = load(USERS, []);
+  let sessionId = load(SESSION, null);
+  const listeners = new Set();
+  const isAdminEmail = e => DEMO_ADMIN_EMAILS.map(x => x.trim().toLowerCase()).includes(e);
+  const pub = u => u ? { id: u.id, name: u.name, major: u.major, email: u.email, isAdmin: isAdminEmail(u.email) } : null;
+  const current = () => pub(users.find(u => u.id === sessionId));
+  const emit = () => listeners.forEach(f => f(current()));
+  async function hash(pw, salt) {
+    const data = new TextEncoder().encode(salt + ':' + pw);
+    if (crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    let h = 5381; for (const b of data) h = ((h << 5) + h + b) >>> 0; return 'f' + h.toString(16);
+  }
+  return {
+    current,
+    onChange(f) { listeners.add(f); },
+    async signUp({ name, major, email, password }) {
+      email = email.toLowerCase();
+      if (users.some(u => u.email === email)) throw new Error('هذا البريد مسجّل مسبقاً، جرّب تسجيل الدخول');
+      const salt = uid();
+      const u = { id: uid(), name, major, email, salt, passHash: await hash(password, salt), createdAt: Date.now() };
+      users.push(u); save(USERS, users);
+      sessionId = u.id; save(SESSION, sessionId); emit();
+      return pub(u);
+    },
+    async signIn({ email, password }) {
+      const u = users.find(x => x.email === email.toLowerCase());
+      if (!u || u.passHash !== await hash(password, u.salt)) throw new Error('البريد أو كلمة المرور غير صحيحة');
+      sessionId = u.id; save(SESSION, sessionId); emit();
+      return pub(u);
+    },
+    async signOut() { sessionId = null; save(SESSION, null); emit(); },
+    adminIds() { return new Set(users.filter(u => isAdminEmail(u.email)).map(u => u.id)); },
+    async memberCount() { return users.length; },
+    async resetPassword() {
+      throw new Error('استرجاع كلمة المرور يشتغل بعد ربط الموقع بقاعدة البيانات (Supabase)');
+    },
+    async updatePassword(password) {
+      const u = users.find(x => x.id === sessionId);
+      if (!u) throw new Error('سجّل دخولك أولاً');
+      u.salt = uid(); u.passHash = await hash(password, u.salt); save(USERS, users);
+    }
+  };
+})();
+
+/* =========================================================
+   SUPABASE LAYER — نفس واجهة الطبقات المحلية بالضبط
+   ========================================================= */
+// روابط الإيميل (استرجاع كلمة المرور) — نقرأها قبل ما تمسحها مكتبة Supabase من الرابط
+const AUTH_HASH = location.hash || '';
+const RECOVERY_LINK = /type=recovery/.test(AUTH_HASH);
+const AUTH_LINK_ERROR = /error_code=|error=/.test(AUTH_HASH);
+
+const SB_CONFIGURED = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(SUPABASE_URL.trim()) && SUPABASE_KEY.trim().length > 20;
+const sb = SB_CONFIGURED && window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL.trim().replace(/\/$/, ''), SUPABASE_KEY.trim())
+  : null;
+
+function sbError(error) {
+  const m = String(error?.message || error || '');
+  const map = [
+    [/Invalid login credentials/i, 'البريد أو كلمة المرور غير صحيحة'],
+    [/already registered|already been registered|already exists/i, 'هذا البريد مسجّل مسبقاً، جرّب تسجيل الدخول'],
+    [/Email not confirmed/i, 'لازم تأكد بريدك أولاً — افتح رسالة التأكيد في إيميلك'],
+    [/rate limit|too many/i, 'محاولات كثيرة، انتظر شوي وحاول مرة ثانية'],
+    [/should be different|same password/i, 'كلمة المرور الجديدة لازم تختلف عن القديمة'],
+    [/Auth session missing|session.*expired|otp_expired/i, 'انتهت صلاحية الرابط، اطلب رابط استرجاع جديد'],
+    [/Password should|weak password/i, 'كلمة المرور ضعيفة، اختر كلمة أقوى'],
+    [/reviews_project_id_author_id_key|duplicate key/i, 'قيّمت هذا المشروع مسبقاً'],
+    [/row-level security|permission denied|violates row/i, 'ما عندك صلاحية لهذا الإجراء'],
+    [/check constraint/i, 'البيانات المدخلة غير صالحة، راجع الطول والصيغة'],
+    [/Failed to fetch|NetworkError|Load failed/i, 'تعذّر الاتصال بالخادم، تأكد من الإنترنت'],
+    [/login required/i, 'سجّل دخولك أولاً عشان تتفاعل'],
+    [/Invalid API key|No API key/i, 'مفتاح Supabase غير صحيح، راجع الإعدادات أعلى الكود']
+  ];
+  for (const [re, t] of map) if (re.test(m)) return new Error(t);
+  return new Error(m || 'صار خطأ غير متوقع، حاول مرة ثانية');
+}
+
+const SupaAuthStore = () => {
+  let user = null;
+  const listeners = new Set();
+  const emit = () => listeners.forEach(f => f(user));
+  async function loadProfile(u) {
+    if (!u) return null;
+    const [{ data }, adm] = await Promise.all([
+      sb.from('profiles').select('name, major').eq('id', u.id).maybeSingle(),
+      sb.from('admins').select('user_id').eq('user_id', u.id).maybeSingle()
+    ]);
+    const meta = u.user_metadata || {};
+    return { id: u.id, email: u.email, name: data?.name || meta.name || 'طالب', major: data?.major || meta.major || '—',
+             isAdmin: !adm.error && !!adm.data };
+  }
+  sb.auth.getSession().then(async ({ data }) => {
+    const u = await loadProfile(data.session?.user);
+    if ((u?.id || null) !== (user?.id || null)) { user = u; emit(); }
+  });
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') setTimeout(() => dispatchEvent(new Event('awesome:recovery')), 0);
+    // لا نستدعي Supabase داخل هذا الـ callback مباشرة (تفادياً للتعليق)
+    setTimeout(async () => {
+      const u = session?.user || null;
+      if ((u?.id || null) === (user?.id || null)) return;
+      user = await loadProfile(u); emit();
+    }, 0);
+  });
+  return {
+    current: () => user,
+    onChange(f) { listeners.add(f); },
+    async signUp({ name, major, email, password }) {
+      const options = { data: { name, major } };
+      if (/^https?:/.test(location.protocol)) options.emailRedirectTo = location.origin + location.pathname;
+      const { data, error } = await sb.auth.signUp({ email, password, options });
+      if (error) throw sbError(error);
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0)
+        throw new Error('هذا البريد مسجّل مسبقاً، جرّب تسجيل الدخول');
+      if (!data.session) return { needsConfirm: true };
+      user = await loadProfile(data.user); emit();
+      return user;
+    },
+    async signIn({ email, password }) {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw sbError(error);
+      user = await loadProfile(data.user); emit();
+      return user;
+    },
+    async signOut() {
+      user = null; emit();
+      await sb.auth.signOut().catch(() => {});
+    },
+    async memberCount() {
+      const { count, error } = await sb.from('profiles').select('id', { count: 'exact', head: true });
+      if (error) throw sbError(error);
+      return count;
+    },
+    async resetPassword(email) {
+      if (!/^https?:/.test(location.protocol))
+        throw new Error('استرجاع كلمة المرور يشتغل من الموقع المرفوع على الإنترنت فقط، مو من ملف على جهازك');
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if (error) throw sbError(error);
+    },
+    async updatePassword(password) {
+      const { error } = await sb.auth.updateUser({ password });
+      if (error) throw sbError(error);
+    }
+  };
+};
+
+const SupaDataStore = () => {
+  const SELECT = `id, category, title, description, tags, url, applause, pinned, created_at, owner_id,
+    owner:profiles!projects_owner_id_fkey(name, major),
+    questions(id, author_id, text, reply_text, reply_at, created_at, author:profiles!questions_author_id_fkey(name)),
+    reviews(id, author_id, rating, text, created_at, author:profiles!reviews_author_id_fkey(name))`;
+  const ts = v => v ? Date.parse(v) : 0;
+  const map = r => ({
+    id: r.id, category: r.category, title: r.title, description: r.description,
+    tags: r.tags || [], url: r.url || '', applause: r.applause, createdAt: ts(r.created_at),
+    ownerId: r.owner_id, name: r.owner?.name || 'طالب', major: r.owner?.major || '', pinned: !!r.pinned,
+    questions: (r.questions || []).map(q => ({
+      id: q.id, authorId: q.author_id, author: q.author?.name || 'زميل', text: q.text, createdAt: ts(q.created_at),
+      reply: q.reply_text ? { text: q.reply_text, createdAt: ts(q.reply_at) } : null
+    })).sort((a, b) => a.createdAt - b.createdAt),
+    reviews: (r.reviews || []).map(v => ({
+      id: v.id, authorId: v.author_id, author: v.author?.name || 'زميل', rating: v.rating, text: v.text || '', createdAt: ts(v.created_at)
+    })).sort((a, b) => b.createdAt - a.createdAt)
+  });
+
+  let cache = [], adminSet = new Set();
+  async function fetchAll() {
+    const [{ data, error }, adm] = await Promise.all([
+      sb.from('projects').select(SELECT).order('created_at', { ascending: false }).limit(500),
+      sb.from('admins').select('user_id')
+    ]);
+    if (error) throw sbError(/pinned/.test(error.message) ? 'شغّل ملف awesome-database.sql المحدّث في Supabase (عمود pinned غير موجود)' : error);
+    cache = data.map(map);
+    adminSet = new Set((adm.data || []).map(a => a.user_id));
+  }
+  async function fetchOne(id) {
+    const { data, error } = await sb.from('projects').select(SELECT).eq('id', id).maybeSingle();
+    if (error) throw sbError(error);
+    const i = cache.findIndex(p => p.id === id);
+    if (!data) { if (i > -1) cache.splice(i, 1); return null; }
+    const p = map(data);
+    if (i > -1) cache[i] = p; else cache.unshift(p);
+    return p;
+  }
+  const must = ({ data, error }) => {
+    if (error) throw sbError(error);
+    if (Array.isArray(data) && !data.length) throw new Error('ما عندك صلاحية لهذا الإجراء');
+    return data;
+  };
+  let loaded = fetchAll().catch(e => { toast(e.message, '⚠️'); });
+
+  // تحديث لحظي: أي تغيير من أي زائر يوصل للكل
+  let timer;
+  const onRemote = () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const before = JSON.stringify(cache);
+      try { await fetchAll(); } catch (e) { return; }
+      if (JSON.stringify(cache) !== before) dispatchEvent(new Event('awesome:remote'));
+    }, 400);
+  };
+  sb.channel('awesome-db')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'projects' }, onRemote)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'questions' }, onRemote)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'reviews' }, onRemote)
+    .subscribe();
+
+  // تصفيقات العضو الحالي (من جدول claps في قاعدة البيانات)
+  let myClaps = {}, syncing = Promise.resolve();
+
+  return {
+    syncUser() {
+      syncing = (async () => {
+        if (!AuthStore.current()) { myClaps = {}; return; }
+        const { data, error } = await sb.from('claps').select('project_id, count');
+        myClaps = error ? {} : Object.fromEntries(data.map(c => [c.project_id, c.count]));
+      })();
+      return syncing;
+    },
+    MAX_CLAPS: 10,
+    async list() { await loaded; return cache; },
+    async get(id) { await loaded; return cache.find(p => p.id === id) || await fetchOne(id).catch(() => null); },
+    async add(data) {
+      const row = must(await sb.from('projects').insert({
+        category: data.category, title: data.title, description: data.description,
+        tags: data.tags || [], url: data.url || null
+      }).select('id').single());
+      return fetchOne(row.id);
+    },
+    async clap(id) {
+      const p = cache.find(x => x.id === id); if (!p) return null;
+      if (!AuthStore.current()) throw new Error('سجّل دخولك أولاً عشان تصفّق');
+      await syncing.catch(() => {});
+      const mine = myClaps[id] || 0;
+      if (mine >= this.MAX_CLAPS) return { project: p, limited: true };
+      myClaps[id] = mine + 1;
+      const { data, error } = await sb.rpc('add_clap', { pid: id });
+      if (error) {
+        myClaps[id] = mine;
+        if (/clap limit/i.test(error.message)) { myClaps[id] = this.MAX_CLAPS; return { project: p, limited: true }; }
+        throw sbError(error);
+      }
+      p.applause = typeof data === 'number' ? data : p.applause + 1;
+      return { project: p, limited: false };
+    },
+    myClapsFor(id) { return myClaps[id] || 0; },
+    async addQuestion(id, { text }) {
+      must(await sb.from('questions').insert({ project_id: id, text }).select('id'));
+      return fetchOne(id);
+    },
+    async addReply(id, qid, text) {
+      must(await sb.from('questions').update({ reply_text: text, reply_at: new Date().toISOString() }).eq('id', qid).select('id'));
+      return fetchOne(id);
+    },
+    async addReview(id, { rating, text }) {
+      must(await sb.from('reviews').insert({ project_id: id, rating, text: text || '' }).select('id'));
+      return fetchOne(id);
+    },
+    async removeProject(id) {
+      must(await sb.from('projects').delete().eq('id', id).select('id'));
+      cache = cache.filter(p => p.id !== id); delete myClaps[id];
+    },
+    async removeQuestion(id, qid) {
+      must(await sb.from('questions').delete().eq('id', qid).select('id'));
+      return fetchOne(id);
+    },
+    async removeReview(id, rid) {
+      must(await sb.from('reviews').delete().eq('id', rid).select('id'));
+      return fetchOne(id);
+    },
+    async togglePin(id) {
+      const p = cache.find(x => x.id === id);
+      must(await sb.from('projects').update({ pinned: !p?.pinned }).eq('id', id).select('id'));
+      return fetchOne(id);
+    },
+    adminIds() { return adminSet; }
+  };
+};
+
+/* اختيار الطبقة تلقائياً */
+const ONLINE = !!sb;
+const DataStore = ONLINE ? SupaDataStore() : LocalDataStore;
+const AuthStore = ONLINE ? SupaAuthStore() : LocalAuthStore;
+if (SB_CONFIGURED && !sb) console.error('Awesome: تعذّر تحميل مكتبة Supabase — الموقع يعمل بالوضع التجريبي');
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const fmt = n => new Intl.NumberFormat('ar-LY-u-nu-latn').format(n);
+const rtf = new Intl.RelativeTimeFormat('ar', { numeric: 'auto' });
+const timeAgo = t => {
+  const s = (t - Date.now()) / 1000, a = Math.abs(s);
+  if (a < 60) return 'الآن';
+  if (a < 3600) return rtf.format(Math.round(s / 60), 'minute');
+  if (a < 86400) return rtf.format(Math.round(s / 3600), 'hour');
+  if (a < 2592000) return rtf.format(Math.round(s / 86400), 'day');
+  return rtf.format(Math.round(s / 2592000), 'month');
+};
+const initials = name => (name || '؟').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join(' ');
+const avatarBg = name => {
+  let h = 0; for (const c of name || '') h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const hue = 185 + (h % 50);
+  return `linear-gradient(135deg,hsl(${hue} 85% 62%),hsl(${hue + 15} 80% 42%))`;
+};
+const avatar = (name, sm) => `<span class="avatar${sm ? ' sm' : ''}" style="background:${avatarBg(name)}" aria-hidden="true">${esc(initials(name))}</span>`;
+const avgRating = p => p.reviews.length ? p.reviews.reduce((s, r) => s + r.rating, 0) / p.reviews.length : 0;
+const starsText = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+const highlight = (text, q) => {
+  const safe = esc(text);
+  if (!q) return safe;
+  return safe.replace(new RegExp(reEsc(esc(q)), 'gi'), m => `<mark>${m}</mark>`);
+};
+const isTouch = !matchMedia('(hover:hover) and (pointer:fine)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const me = () => AuthStore.current();
+const isMine = ownerId => !!ownerId && me()?.id === ownerId;
+const isAdmin = () => !!me()?.isAdmin;
+const isAdminId = id => !!id && DataStore.adminIds().has(id);
+const canDelete = ownerId => isMine(ownerId) || isAdmin();
+const adminTag = id => isAdminId(id) ? '<span class="admin-tag" title="من فريق إدارة الموقع">🛡️ الإدارة</span>' : '';
+function isOpen(sel) { return $(sel).classList.contains('open'); }
+const loginPrompt = msg => `<div class="login-prompt"><span>🔐 ${msg}</span><button class="btn btn-primary" type="button" data-login>تسجيل الدخول</button></div>`;
+
+/* Toasts */
+function toast(msg, icon = '✅') {
+  const box = $('#toasts');
+  const t = document.createElement('div');
+  t.className = 'toast'; t.innerHTML = `<span>${icon}</span><span>${esc(msg)}</span>`;
+  box.appendChild(t);
+  while (box.children.length > 3) box.firstElementChild.remove();
+  setTimeout(() => { t.classList.add('out'); t.addEventListener('animationend', () => t.remove()); }, 2600);
+}
+
+/* Confetti */
+function confetti() {
+  if (reduced) return;
+  const colors = ['#38bdf8', '#0284c7', '#7dd3fc', '#2dd4bf', '#fbbf24', '#e0f2fe'];
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElement('span');
+    c.className = 'confetti';
+    const ang = Math.random() * Math.PI * 2, dist = 180 + Math.random() * 260;
+    c.style.cssText = `background:${colors[i % colors.length]};--dx:${Math.cos(ang) * dist}px;--dy:${Math.sin(ang) * dist + 160}px;--rot:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * 120}ms`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 1500);
+  }
+}
+
+/* Count-up animation for stats */
+function animateNumber(el, to) {
+  const from = +el.dataset.val || 0;
+  if (from === to) return;
+  el.dataset.val = to;
+  if (from) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  const start = performance.now(), dur = reduced ? 1 : 900;
+  const step = now => {
+    const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(Math.round(from + (to - from) * e));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* =========================================================
+   STATE + RENDER
+   ========================================================= */
+const state = { filter: 'all', query: '', sort: 'new', freshId: null };
+const grid = $('#grid');
+
+async function renderStats() {
+  const list = await DataStore.list();
+  animateNumber($('#statTotal'), list.length);
+  animateNumber($('#statGrad'), list.filter(p => p.category === 'graduation').length);
+  animateNumber($('#statClaps'), list.reduce((s, p) => s + p.applause, 0));
+  $('[data-count="all"]').textContent = list.length;
+  $('[data-count="achievement"]').textContent = list.filter(p => p.category === 'achievement').length;
+  $('[data-count="graduation"]').textContent = list.filter(p => p.category === 'graduation').length;
+  $('[data-count="mine"]').textContent = list.filter(p => isMine(p.ownerId)).length;
+}
+
+function cardHTML(p, i) {
+  const q = state.query, isGrad = p.category === 'graduation';
+  const mine = DataStore.myClapsFor(p.id);
+  const avg = avgRating(p);
+  return `
+  <article class="card ${isGrad ? 'grad-card' : ''} ${p.pinned ? 'pinned' : ''} ${state.freshId === p.id ? 'fresh' : ''}" style="--i:${i}" data-id="${p.id}">
+    <div class="card-top">
+      <div class="badges"><span class="badge ${isGrad ? 'grad' : 'ach'}">${isGrad ? '🎓 مشروع تخرج للتقييم' : '🏆 إنجاز وأعمال'}</span>${p.pinned ? '<span class="badge pin">📌 مثبّت</span>' : ''}</div>
+      <button class="clap ${mine ? 'clapped' : ''}" data-clap="${p.id}" aria-label="صفّق للمشروع، عدد التصفيقات ${p.applause}">
+        <span class="hand">👏</span><span data-clap-count>${fmt(p.applause)}</span>
+      </button>
+    </div>
+    <h3>${highlight(p.title, q)}</h3>
+    <p class="desc">${highlight(p.description, q)}</p>
+    ${p.tags?.length ? `<div class="tags">${p.tags.map(t => `<button class="tag" data-tag="${esc(t)}">#${highlight(t, q)}</button>`).join('')}</div>` : ''}
+    <div class="author">
+      ${avatar(p.name)}
+      <div class="author-info">
+        <div class="author-name">${highlight(p.name, q)}${isMine(p.ownerId) ? '<span class="you">أنت</span>' : ''}${adminTag(p.ownerId)}</div>
+        <div class="author-major">${highlight(p.major, q)} · ${timeAgo(p.createdAt)}</div>
+      </div>
+      <div class="meta-chips">
+        <span title="عدد الأسئلة">💬 ${p.questions.length}</span>
+        ${isGrad ? `<span title="متوسط التقييم">⭐ ${avg ? avg.toFixed(1) : '—'}</span>` : ''}
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="btn ${isGrad ? 'btn-mint' : 'btn-primary'}" data-open="${p.id}">
+        ${isGrad ? '🧪 جرّب وقيّم + اسأل' : '💡 كيف درته؟ / التفاصيل'}
+      </button>
+      <button class="icon-btn" data-copy="${p.id}" aria-label="نسخ رابط المشروع" title="نسخ الرابط">🔗</button>
+      ${isAdmin() ? `<button class="icon-btn" data-pin="${p.id}" aria-label="${p.pinned ? 'إلغاء التثبيت' : 'تثبيت في الأعلى'}" title="${p.pinned ? 'إلغاء التثبيت' : 'تثبيت في الأعلى'}">${p.pinned ? '📍' : '📌'}</button>` : ''}
+      ${canDelete(p.ownerId) ? `<button class="icon-btn del" data-del-project="${p.id}" aria-label="حذف المشروع" title="${isMine(p.ownerId) ? 'حذف المشروع' : 'حذف (صلاحية الإدارة)'}">🗑️</button>` : ''}
+    </div>
+  </article>`;
+}
+
+async function render(opts = {}) {
+  const all = await DataStore.list();
+  const q = state.query.trim().toLowerCase();
+  let list = all.filter(p =>
+    state.filter === 'all' ? true :
+    state.filter === 'mine' ? isMine(p.ownerId) :
+    p.category === state.filter);
+  if (q) list = list.filter(p =>
+    [p.title, p.name, p.major, p.description, ...(p.tags || [])].join(' ').toLowerCase().includes(q));
+  const sorters = {
+    new: (a, b) => b.createdAt - a.createdAt,
+    claps: (a, b) => b.applause - a.applause,
+    talk: (a, b) => (b.questions.length + b.reviews.length) - (a.questions.length + a.reviews.length)
+  };
+  list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || sorters[state.sort](a, b));
+
+  grid.classList.toggle('no-anim', !!opts.quiet);
+  grid.innerHTML = list.map(cardHTML).join('');
+  $('#empty').classList.toggle('show', !list.length);
+  const mineEmpty = state.filter === 'mine' && !q;
+  const noData = !all.length;
+  $('#emptyTitle').textContent = noData ? 'لسه ما فيه مشاريع منشورة' : mineEmpty ? 'ما نشرت أي مشروع بعد' : 'ما لقينا شي يطابق بحثك';
+  $('#emptyText').textContent = noData || mineEmpty ? 'كن أول من يشارك إنجازه وخلّي زملاءك يتعلمون منه! 🚀' : 'جرّب كلمات أخرى، أو كن أول من يضيف مشروعاً في هذا المجال!';
+  $('#resetBtn').hidden = noData || mineEmpty;
+  $('#resultsMeta').textContent = q || state.filter !== 'all'
+    ? `${list.length} نتيجة${q ? ` لـ «${state.query.trim()}»` : ''}`
+    : `أحدث مشاركات الطلاب`;
+  bindTilt();
+  state.freshId = null;
+  renderStats();
+}
+
+/* 3D tilt + spotlight glare (desktop only) */
+function bindTilt() {
+  if (isTouch || reduced) return;
+  $$('.card', grid).forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.classList.add('tilting');
+      card.style.setProperty('--ry', `${(x - .5) * 10}deg`);
+      card.style.setProperty('--rx', `${(.5 - y) * 8}deg`);
+      card.style.setProperty('--mx', `${x * 100}%`);
+      card.style.setProperty('--my', `${y * 100}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('tilting');
+      card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
+    });
+  });
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+async function clap(id, btn) {
+  const res = await DataStore.clap(id);
+  if (!res) return;
+  if (res.limited) { toast(`وصلت للحد الأقصى (${DataStore.MAX_CLAPS} تصفيقات) لهذا المشروع 😄`, '🙌'); return; }
+  $$(`[data-clap="${id}"]`).forEach(b => {
+    b.querySelector('[data-clap-count]').textContent = fmt(res.project.applause);
+    b.classList.add('clapped');
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  });
+  if (btn) {
+    const plus = document.createElement('span');
+    plus.className = 'plus-one'; plus.textContent = '+1';
+    btn.appendChild(plus); setTimeout(() => plus.remove(), 800);
+  }
+  renderStats();
+}
+
+async function copyLink(id) {
+  const url = `${location.href.split('#')[0]}#project-${id}`;
+  try { await navigator.clipboard.writeText(url); }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  toast('تم نسخ رابط المشروع، شاركه مع زملائك!', '🔗');
+}
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+let pendingAction = null, confirmResolve = null;
+function openModal(el) {
+  el._lastFocus = document.activeElement;
+  el.classList.add('open'); document.body.classList.add('locked');
+  setTimeout(() => {
+    const target = [...el.querySelectorAll('[data-autofocus],input:not([type=radio]),textarea,.close-btn')].find(x => x.offsetParent !== null);
+    target?.focus({ preventScroll: true });
+  }, 80);
+}
+function closeModal(el) {
+  el.classList.remove('open');
+  if (!$$('.overlay.open').length) document.body.classList.remove('locked');
+  if (el.id === 'detailsModal') {
+    currentId = null;
+    if (location.hash.startsWith('#project-')) history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (el.id === 'authModal') pendingAction = null;
+  if (el.id === 'confirmModal' && confirmResolve) { confirmResolve(false); confirmResolve = null; }
+  el._lastFocus?.focus?.({ preventScroll: true });
+}
+$$('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) closeModal(o); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { const open = $$('.overlay.open').pop(); if (open) closeModal(open); }
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+    e.preventDefault(); $('#search').focus();
+  }
+});
+
+/* ---------- Add Project ---------- */
+const addForm = $('#addForm');
+function openAdd() {
+  requireAuth(() => {
+    const u = me();
+    $('#asUser').innerHTML = `${avatar(u.name, true)}<div><strong>سيُنشر باسم ${esc(u.name)}</strong><span style="color:var(--soft)">${esc(u.major)}</span></div>`;
+    openModal($('#addModal'));
+  }, 'سجّل دخولك أو أنشئ حساباً عشان تنشر إنجازك باسمك ✨');
+}
+$$('[data-open-add]').forEach(b => b.addEventListener('click', openAdd));
+$('#fDesc').addEventListener('input', e => {
+  const n = e.target.value.length, c = $('#descCounter');
+  c.textContent = `${n} / 800`; c.classList.toggle('warn', n > 720);
+});
+addForm.addEventListener('input', e => {
+  e.target.classList.remove('invalid');
+  const err = $(`[data-err="${e.target.name}"]`); if (err) err.textContent = '';
+});
+addForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(addForm);
+  const data = {
+    category: fd.get('category'),
+    title: fd.get('title').trim(),
+    tags: fd.get('tags').split(/[,،]/).map(t => t.trim().replace(/^#/, '')).filter(Boolean).slice(0, 6),
+    description: fd.get('description').trim(),
+    url: fd.get('url').trim()
+  };
+  const errors = {};
+  if (data.title.length < 4) errors.title = 'اكتب عنواناً واضحاً (4 أحرف على الأقل)';
+  if (data.description.length < 20) errors.description = 'الوصف قصير، احكِ لنا أكثر (20 حرفاً على الأقل)';
+  if (data.url && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(data.url)) errors.url = 'الرابط لازم يبدأ بـ http:// أو https://';
+  $$('[data-err]').forEach(el => el.textContent = '');
+  $$('.invalid', addForm).forEach(el => el.classList.remove('invalid'));
+  const keys = Object.keys(errors);
+  if (keys.length) {
+    keys.forEach(k => { $(`[data-err="${k}"]`).textContent = errors[k]; addForm.elements[k].classList.add('invalid'); });
+    addForm.elements[keys[0]].focus();
+    return;
+  }
+  if (!me()) { closeModal($('#addModal')); return openAuth('login', 'انتهت جلستك، سجّل دخولك مرة ثانية'); }
+  const p = await DataStore.add(data, me());
+  addForm.reset(); $('#descCounter').textContent = '0 / 800';
+  closeModal($('#addModal'));
+  state.filter = 'all'; state.query = ''; state.sort = 'new'; state.freshId = p.id;
+  $('#search').value = ''; $('#sort').value = 'new'; syncFilterButtons();
+  await render();
+  $('#feed').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  confetti();
+  toast(p.category === 'graduation' ? 'تم نشر مشروع تخرجك! بالتوفيق في المناقشة 🎓' : 'تم نشر إنجازك! فخورين فيك 🎉', '🚀');
+});
+
+/* ---------- Details / Q&A / Reviews ---------- */
+let currentId = null;
+async function openDetails(id) {
+  const p = await DataStore.get(id);
+  if (!p) return toast('المشروع غير موجود', '⚠️');
+  currentId = id;
+  renderDetails(p);
+  history.replaceState(null, '', `#project-${id}`);
+  if (!$('#detailsModal').classList.contains('open')) openModal($('#detailsModal'));
+}
+
+function renderDetails(p) {
+  const isGrad = p.category === 'graduation';
+  const avg = avgRating(p);
+  const dist = [5, 4, 3, 2, 1].map(s => ({ s, n: p.reviews.filter(r => r.rating === s).length }));
+  $('#dTitle').textContent = isGrad ? '🎓 مشروع تخرج' : '🏆 تفاصيل الإنجاز';
+  const body = $('#detailsBody');
+  const scroll = body.parentElement.scrollTop;
+  body.innerHTML = `
+    <div class="d-hero">
+      <div class="card-top">
+        <div class="badges"><span class="badge ${isGrad ? 'grad' : 'ach'}">${isGrad ? '🎓 مشروع تخرج للتقييم' : '🏆 إنجاز وأعمال'}</span>${p.pinned ? '<span class="badge pin">📌 مثبّت</span>' : ''}</div>
+        <button class="clap ${DataStore.myClapsFor(p.id) ? 'clapped' : ''}" data-clap="${p.id}"><span class="hand">👏</span><span data-clap-count>${fmt(p.applause)}</span></button>
+      </div>
+      <h3>${esc(p.title)}</h3>
+      <div class="author" style="border:0;padding:0;margin:0">
+        ${avatar(p.name)}
+        <div class="author-info"><div class="author-name">${esc(p.name)}</div><div class="author-major">${esc(p.major)} · ${timeAgo(p.createdAt)}</div></div>
+      </div>
+      <p class="d-desc">${esc(p.description)}</p>
+      ${p.tags?.length ? `<div class="tags">${p.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>` : ''}
+      <div class="d-links">
+        ${p.url ? `<a class="btn ${isGrad ? 'btn-mint' : 'btn-primary'}" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${isGrad ? '🧪 افتح المشروع وجرّبه' : '🔗 شاهد العرض / الكود'} ↗</a>` : ''}
+        <button class="btn btn-ghost" data-copy="${p.id}">📋 نسخ الرابط</button>
+        ${isAdmin() ? `<button class="btn btn-ghost" data-pin="${p.id}">${p.pinned ? '📍 إلغاء التثبيت' : '📌 تثبيت في الأعلى'}</button>` : ''}
+        ${canDelete(p.ownerId) ? `<button class="btn btn-danger-ghost" data-del-project="${p.id}">🗑️ ${isMine(p.ownerId) ? 'حذف المشروع' : 'حذف (إدارة)'}</button>` : ''}
+      </div>
+    </div>
+
+    ${isGrad ? `
+    <section class="section mint" aria-labelledby="revTitle">
+      <h4 id="revTitle">⭐ تقييم مشروع التخرج وملاحظاتك</h4>
+      <p class="sub">جرّبت المشروع؟ ساعد صاحبه بتقييم صادق وملاحظات بنّاءة أو أخطاء لاحظتها قبل المناقشة النهائية.</p>
+      ${p.reviews.length ? `
+      <div class="rating-summary">
+        <div class="avg"><div class="avg-num">${avg.toFixed(1)}</div><div class="avg-stars">${starsText(avg)}</div><div class="avg-count">${p.reviews.length} تقييم</div></div>
+        <div class="bars">${dist.map(d => `<div class="bar-row"><span>${d.s}★</span><div class="bar"><span style="width:${p.reviews.length ? d.n / p.reviews.length * 100 : 0}%"></span></div><span>${d.n}</span></div>`).join('')}</div>
+      </div>` : ''}
+      ${reviewGate(p) || `<form class="inline-form" id="reviewForm">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <span class="label" style="font-weight:800;font-size:.9rem">تقييمك:</span>
+          <div class="stars" role="radiogroup" aria-label="اختر التقييم من 1 إلى 5">
+            ${[5, 4, 3, 2, 1].map(n => `<button type="button" class="star-btn" data-star="${n}" role="radio" aria-checked="false" aria-label="${n} نجوم">★</button>`).join('')}
+          </div>
+        </div>
+        <textarea class="textarea" name="text" maxlength="500" placeholder="ملاحظاتك: ما الذي أعجبك؟ هل واجهت خطأ (Bug)؟ اقتراحات للتحسين..." style="min-height:90px"></textarea>
+        <div><button class="btn btn-mint" type="submit">📝 أرسل التقييم</button></div>
+      </form>`}
+      <div class="thread">
+        ${p.reviews.map(r => `
+          <div class="q">
+            <div class="q-head">${avatar(r.author, true)}<span class="who">${esc(r.author)}${adminTag(r.authorId)}</span><span class="review-stars">${starsText(r.rating)}</span><span class="when">· ${timeAgo(r.createdAt)}</span>${isMine(r.authorId) || isAdmin() ? `<button class="mini-del" data-del-r="${r.id}" aria-label="حذف التقييم" title="حذف التقييم">🗑️</button>` : ''}</div>
+            ${r.text ? `<p>${esc(r.text)}</p>` : ''}
+          </div>`).join('') || '<div class="muted-note">لا توجد تقييمات بعد — كن أول من يجرّب ويقيّم! 🌟</div>'}
+      </div>
+    </section>` : ''}
+
+    <section class="section" aria-labelledby="qaTitle">
+      <h4 id="qaTitle">💡 اسأل صاحب المشروع (كيف سويته؟)</h4>
+      <p class="sub">استفسر عن التقنيات، طريقة البناء، أو التحديات اللي واجهها — كل سؤال يفيد غيرك أيضاً.</p>
+      ${questionGate(p) || `<form class="inline-form" id="questionForm">
+        <textarea class="textarea" name="text" maxlength="400" placeholder="مثال: كيف ربطت الواجهة بقاعدة البيانات؟" style="min-height:80px"></textarea>
+        <div><button class="btn btn-primary" type="submit">✋ أرسل سؤالك</button></div>
+      </form>`}
+      <div class="thread">
+        ${p.questions.slice().reverse().map(q => `
+          <div class="q">
+            <div class="q-head">${avatar(q.author, true)}<span class="who">${esc(q.author)}${adminTag(q.authorId)}</span><span class="when">· ${timeAgo(q.createdAt)}</span>${isMine(q.authorId) || isMine(p.ownerId) || isAdmin() ? `<button class="mini-del" data-del-q="${q.id}" aria-label="حذف السؤال" title="حذف السؤال">🗑️</button>` : ''}</div>
+            <p>${esc(q.text)}</p>
+            ${q.reply ? `
+              <div class="reply"><span class="owner-tag">✔ رد صاحب المشروع · ${timeAgo(q.reply.createdAt)}</span>${esc(q.reply.text)}</div>` : !isMine(p.ownerId) ? `<div class="waiting">⏳ بانتظار رد صاحب المشروع</div>` : `
+              <button class="reply-btn" data-reply-toggle="${q.id}">↩ رد على السؤال</button>
+              <form class="reply-form" data-reply-form="${q.id}">
+                <input class="input" name="reply" maxlength="400" placeholder="اكتب ردك هنا..." style="flex:1">
+                <button class="btn btn-primary" type="submit" style="padding:8px 14px">رد</button>
+              </form>`}
+          </div>`).join('') || '<div class="muted-note">لا توجد أسئلة بعد. اسأل أول سؤال! 🙋</div>'}
+      </div>
+    </section>`;
+  body.parentElement.scrollTop = scroll;
+  bindDetailsForms(p);
+}
+
+function bindDetailsForms(p) {
+  const body = $('#detailsBody');
+  // Stars
+  let rating = 0;
+  const stars = $$('.star-btn', body);
+  const paint = n => stars.forEach(s => { const on = +s.dataset.star <= n; s.classList.toggle('on', on); });
+  stars.forEach(s => {
+    s.addEventListener('mouseenter', () => paint(+s.dataset.star));
+    s.addEventListener('click', () => {
+      rating = +s.dataset.star; paint(rating);
+      stars.forEach(x => x.setAttribute('aria-checked', String(+x.dataset.star === rating)));
+    });
+  });
+  $('.stars', body)?.addEventListener('mouseleave', () => paint(rating));
+
+  $('#reviewForm', body)?.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!rating) return toast('اختر عدد النجوم أولاً', '⭐');
+    const f = e.target;
+    await DataStore.addReview(p.id, { author: me().name, authorId: me().id, rating, text: f.elements.text.value.trim() });
+    renderDetails(await DataStore.get(p.id)); render();
+    toast('شكراً! تقييمك يساعد زميلك قبل المناقشة 💙', '⭐');
+  });
+
+  $('#questionForm', body)?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, text = f.text.value.trim();
+    if (text.length < 5) { f.text.classList.add('invalid'); f.text.focus(); return toast('اكتب سؤالك بشكل أوضح', '✍️'); }
+    await DataStore.addQuestion(p.id, { author: me().name, authorId: me().id, text });
+    renderDetails(await DataStore.get(p.id)); render();
+    toast('تم إرسال سؤالك لصاحب المشروع', '💡');
+  });
+
+  $$('[data-reply-toggle]', body).forEach(b => b.addEventListener('click', () => {
+    const form = $(`[data-reply-form="${b.dataset.replyToggle}"]`, body);
+    form.classList.toggle('open'); if (form.classList.contains('open')) form.reply.focus();
+  }));
+  $$('[data-reply-form]', body).forEach(f => f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const text = f.reply.value.trim(); if (!text) return;
+    await DataStore.addReply(p.id, f.dataset.replyForm, text);
+    renderDetails(await DataStore.get(p.id));
+    toast('تم نشر ردك', '✔');
+  }));
+}
+
+/* =========================================================
+   GLOBAL EVENT DELEGATION
+   ========================================================= */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const menu = $('.user-menu');
+  if (menu && !t.closest('.user-menu')) closeUserMenu();
+  if (t.closest('#userBtn')) {
+    const open = !menu.classList.contains('open');
+    menu.classList.toggle('open', open); $('#userBtn').setAttribute('aria-expanded', String(open)); return;
+  }
+  if (t.closest('[data-login]')) return openAuth('login');
+  if (t.closest('[data-logout]')) { closeUserMenu(); AuthStore.signOut(); return toast('تم تسجيل الخروج، نشوفك قريب 👋', '🚪'); }
+  if (t.closest('[data-my-projects]')) { closeUserMenu(); setFilter('mine'); $('#feed').scrollIntoView({ behavior: 'smooth' }); return; }
+  const tab = t.closest('[data-auth-tab]'); if (tab) return setAuthMode(tab.dataset.authTab);
+  const pt = t.closest('[data-pass-toggle]');
+  if (pt) { const i = $('#aPass'); i.type = i.type === 'password' ? 'text' : 'password'; pt.textContent = i.type === 'password' ? '👁' : '🙈'; return; }
+  const dp = t.closest('[data-del-project]'); if (dp) return deleteProject(dp.dataset.delProject);
+  const dq = t.closest('[data-del-q]'); if (dq) return deleteQuestion(dq.dataset.delQ, dq.dataset.pid || currentId);
+  const dr = t.closest('[data-del-r]'); if (dr) return deleteReview(dr.dataset.delR, dr.dataset.pid || currentId);
+  const pin = t.closest('[data-pin]'); if (pin) return togglePin(pin.dataset.pin);
+  if (t.closest('[data-admin-panel]')) { closeUserMenu(); return openAdmin(); }
+  const clapBtn = t.closest('[data-clap]');
+  if (clapBtn) return requireAuth(() => clap(clapBtn.dataset.clap, clapBtn), 'سجّل دخولك أو أنشئ حساباً عشان تصفّق للمشروع 👏');
+  const openBtn = t.closest('[data-open]'); if (openBtn) { if (isOpen('#adminModal')) closeModal($('#adminModal')); return openDetails(openBtn.dataset.open); }
+  const copyBtn = t.closest('[data-copy]'); if (copyBtn) return copyLink(copyBtn.dataset.copy);
+  const tagBtn = t.closest('[data-tag]');
+  if (tagBtn) { $('#search').value = tagBtn.dataset.tag; state.query = tagBtn.dataset.tag; render(); return; }
+  const jump = t.closest('[data-jump-filter]');
+  if (jump) { setFilter(jump.dataset.jumpFilter); $('#feed').scrollIntoView({ behavior: 'smooth' }); }
+});
+
+function syncFilterButtons() {
+  $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === state.filter)));
+}
+function setFilter(f) { state.filter = f; syncFilterButtons(); render(); }
+$$('[data-filter]').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
+
+let searchTimer;
+$('#search').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { state.query = e.target.value; render(); }, 120);
+});
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+$('#resetBtn').addEventListener('click', () => {
+  state.query = ''; $('#search').value = ''; setFilter('all');
+});
+
+/* =========================================================
+   AMBIENT: cursor glow, navbar shadow, back-to-top, theme
+   ========================================================= */
+(() => {
+  if (isTouch || reduced) return;
+  const glow = $('.cursor-glow');
+  let x = innerWidth / 2, y = innerHeight / 3, tx = x, ty = y;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; glow.classList.add('on'); }, { passive: true });
+  document.addEventListener('pointerleave', () => glow.classList.remove('on'));
+  (function loop() {
+    x += (tx - x) * .18; y += (ty - y) * .18;
+    glow.style.transform = `translate3d(${x - 260}px,${y - 260}px,0)`;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+addEventListener('scroll', () => {
+  $('#nav').classList.toggle('scrolled', scrollY > 10);
+  $('#toTop').classList.toggle('show', scrollY > 700);
+}, { passive: true });
+$('#toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+(() => {
+  const btn = $('#themeBtn');
+  const apply = t => {
+    document.documentElement.dataset.theme = t;
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#07111f' : '#38bdf8';
+  };
+  let saved = null; try { saved = localStorage.getItem('awesome:theme'); } catch (e) {}
+  apply(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    apply(next); try { localStorage.setItem('awesome:theme', next); } catch (e) {}
+  });
+})();
+
+/* =========================================================
+   AUTH UI + OWNERSHIP + DELETE
+   ========================================================= */
+function renderAuthArea() {
+  const u = me(), el = $('#authArea');
+  el.innerHTML = !u
+    ? `<button class="btn btn-ghost" data-login>🔐 <span class="btn-cta-text">تسجيل الدخول</span></button>`
+    : `<div class="user-menu">
+        <button class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">${avatar(u.name, true)}<span class="user-first">${esc(u.name.split(' ')[0])}</span><span aria-hidden="true">▾</span></button>
+        <div class="dropdown" role="menu">
+          <div class="dd-head"><strong>${esc(u.name)}</strong><small>${esc(u.major)}</small><small dir="ltr" style="text-align:right">${esc(u.email)}</small>${u.isAdmin ? '<span class="admin-tag">🛡️ مشرف الموقع</span>' : ''}</div>
+          ${u.isAdmin ? '<button role="menuitem" data-admin-panel>🛡️ لوحة الإدارة</button>' : ''}
+          <button role="menuitem" data-my-projects>📂 مشاريعي</button>
+          <button role="menuitem" data-open-add-menu>＋ أضف إنجازاً جديداً</button>
+          <button role="menuitem" data-logout class="danger">🚪 تسجيل الخروج</button>
+        </div>
+      </div>`;
+  el.querySelector('[data-open-add-menu]')?.addEventListener('click', () => { closeUserMenu(); openAdd(); });
+  $('#mineFilter').hidden = !u;
+  if (!u && state.filter === 'mine') { state.filter = 'all'; syncFilterButtons(); }
+}
+function closeUserMenu() {
+  const m = $('.user-menu'); if (!m) return;
+  m.classList.remove('open'); $('#userBtn')?.setAttribute('aria-expanded', 'false');
+}
+const AUTH_SUBMIT = { login: 'دخول', signup: 'إنشاء الحساب', forgot: '📧 أرسل رابط الاسترجاع', reset: '🔑 حفظ كلمة المرور الجديدة' };
+function setAuthMode(mode) {
+  const f = $('#authForm'); f.dataset.mode = mode;
+  $$('[data-auth-tab].tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.authTab === mode)));
+  $('#authTabs').hidden = mode === 'forgot' || mode === 'reset';
+  $('#authSubmit').textContent = AUTH_SUBMIT[mode];
+  $('#aPass').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+  $('#passLabel').textContent = mode === 'reset' ? 'كلمة المرور الجديدة' : 'كلمة المرور';
+  $('#authSwitch').innerHTML = {
+    login: 'ما عندك حساب؟ <button type="button" class="link-btn" data-auth-tab="signup">أنشئ حساباً جديداً</button>',
+    signup: 'عندك حساب؟ <button type="button" class="link-btn" data-auth-tab="login">سجّل الدخول</button>',
+    forgot: 'تذكّرتها؟ <button type="button" class="link-btn" data-auth-tab="login">ارجع لتسجيل الدخول</button>',
+    reset: ''
+  }[mode];
+  $('#authErr').textContent = '';
+  if (mode === 'forgot') $('#authMsg').hidden = true;
+}
+function openAuth(mode = 'login', msg = '') {
+  setAuthMode(mode);
+  const m = $('#authMsg'); m.hidden = !msg; m.textContent = msg;
+  if (!$('#authModal').classList.contains('open')) openModal($('#authModal'));
+}
+function requireAuth(action, msg) {
+  if (me()) return action();
+  openAuth('login', msg);
+  pendingAction = action;
+}
+function confirmDialog(title, text) {
+  $('#cTitle').textContent = title; $('#cText').textContent = text;
+  openModal($('#confirmModal'));
+  return new Promise(res => { confirmResolve = res; });
+}
+$('#cOk').addEventListener('click', () => {
+  const res = confirmResolve; confirmResolve = null;
+  closeModal($('#confirmModal')); res?.(true);
+});
+
+/* بعد أي تعديل: حدّث الصفحة + نافذة التفاصيل + لوحة الإدارة إن كانت مفتوحة */
+async function afterChange(pid) {
+  await render();
+  if (pid && currentId === pid && isOpen('#detailsModal')) {
+    const p = await DataStore.get(pid);
+    if (p) renderDetails(p);
+  }
+  if (isOpen('#adminModal')) renderAdmin();
+}
+async function deleteProject(id) {
+  const p = await DataStore.get(id);
+  if (!p || !canDelete(p.ownerId)) return;
+  const asAdmin = !isMine(p.ownerId);
+  if (!await confirmDialog(asAdmin ? 'حذف المشروع بصلاحية الإدارة؟' : 'حذف المشروع؟',
+    `سيتم حذف «${p.title}»${asAdmin ? ` الخاص بـ ${p.name}` : ''} مع كل الأسئلة والتقييمات المرتبطة به نهائياً.`)) return;
+  if (isOpen('#detailsModal') && currentId === id) closeModal($('#detailsModal'));
+  const card = grid.querySelector(`[data-id="${id}"]`);
+  if (card && !reduced) { card.classList.add('removing'); await new Promise(r => setTimeout(r, 350)); }
+  await DataStore.removeProject(id);
+  await afterChange();
+  toast('تم حذف المشروع', '🗑️');
+}
+async function deleteQuestion(qid, pid = currentId) {
+  const p = await DataStore.get(pid); const q = p?.questions.find(x => x.id === qid);
+  if (!q || !(isMine(q.authorId) || isMine(p.ownerId) || isAdmin())) return;
+  if (!await confirmDialog('حذف السؤال؟', 'سيتم حذف السؤال والرد عليه نهائياً.')) return;
+  await DataStore.removeQuestion(p.id, qid);
+  await afterChange(p.id);
+  toast('تم حذف السؤال', '🗑️');
+}
+async function deleteReview(rid, pid = currentId) {
+  const p = await DataStore.get(pid); const r = p?.reviews.find(x => x.id === rid);
+  if (!r || !(isMine(r.authorId) || isAdmin())) return;
+  const own = isMine(r.authorId);
+  if (!await confirmDialog(own ? 'حذف تقييمك؟' : 'حذف التقييم؟', own ? 'تقدر تكتب تقييماً جديداً بعد الحذف.' : `سيتم حذف تقييم ${r.author} نهائياً.`)) return;
+  await DataStore.removeReview(p.id, rid);
+  await afterChange(p.id);
+  toast(own ? 'تم حذف تقييمك' : 'تم حذف التقييم', '🗑️');
+}
+async function togglePin(id) {
+  if (!isAdmin()) return;
+  const p = await DataStore.togglePin(id);
+  await afterChange(id);
+  toast(p?.pinned ? 'تم تثبيت المشروع في أعلى الصفحة' : 'تم إلغاء التثبيت', '📌');
+}
+
+/* ---------- لوحة الإدارة ---------- */
+function openAdmin() {
+  if (!isAdmin()) return;
+  renderAdmin();
+  openModal($('#adminModal'));
+}
+async function renderAdmin() {
+  const body = $('#adminBody');
+  const list = await DataStore.list();
+  const members = await AuthStore.memberCount().catch(() => null);
+  const qs = list.flatMap(p => p.questions.map(item => ({ kind: 'q', p, item })));
+  const rs = list.flatMap(p => p.reviews.map(item => ({ kind: 'r', p, item })));
+  const activity = [...qs, ...rs].sort((a, b) => b.item.createdAt - a.item.createdAt).slice(0, 40);
+  const projects = [...list].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
+  const stat = (n, label) => `<div class="a-stat"><b>${n == null ? '—' : fmt(n)}</b><span>${label}</span></div>`;
+  const scroll = body.parentElement.scrollTop;
+  body.innerHTML = `
+    <div class="admin-stats">
+      ${stat(members, '👥 عضو مسجّل')}
+      ${stat(list.length, '🚀 مشروع')}
+      ${stat(list.filter(p => p.category === 'graduation').length, '🎓 مشروع تخرج')}
+      ${stat(qs.length, '💬 سؤال')}
+      ${stat(rs.length, '⭐ تقييم')}
+      ${stat(list.reduce((s, p) => s + p.applause, 0), '👏 تصفيقة')}
+    </div>
+
+    <section class="section">
+      <h4>📂 كل المشاريع</h4>
+      <p class="sub">ثبّت المشاريع المميزة في أعلى الصفحة، أو احذف أي محتوى مخالف.</p>
+      <div class="adm-list">
+        ${projects.map(p => `
+          <div class="adm-row">
+            <div class="adm-main">
+              <div class="adm-title">${p.pinned ? '📌 ' : ''}${esc(p.title)}</div>
+              <div class="adm-sub">${esc(p.name)} · ${p.category === 'graduation' ? '🎓 تخرج' : '🏆 إنجاز'} · 👏 ${fmt(p.applause)} · 💬 ${p.questions.length} · ${timeAgo(p.createdAt)}</div>
+            </div>
+            <button class="icon-btn" data-pin="${p.id}" title="${p.pinned ? 'إلغاء التثبيت' : 'تثبيت في الأعلى'}" aria-label="${p.pinned ? 'إلغاء التثبيت' : 'تثبيت في الأعلى'}">${p.pinned ? '📍' : '📌'}</button>
+            <button class="icon-btn" data-open="${p.id}" title="فتح المشروع" aria-label="فتح المشروع">↗</button>
+            <button class="icon-btn del" data-del-project="${p.id}" title="حذف المشروع" aria-label="حذف المشروع">🗑️</button>
+          </div>`).join('') || '<div class="muted-note">لا توجد مشاريع بعد.</div>'}
+      </div>
+    </section>
+
+    <section class="section">
+      <h4>🕒 آخر الأسئلة والتقييمات</h4>
+      <p class="sub">راقب النقاشات واحذف أي تعليق مسيء أو غير مناسب.</p>
+      <div class="adm-list">
+        ${activity.map(({ kind, p, item }) => `
+          <div class="adm-row">
+            <span aria-hidden="true">${kind === 'q' ? '💬' : '⭐'}</span>
+            <div class="adm-main">
+              <div class="adm-title">${kind === 'r' ? `<span class="review-stars">${starsText(item.rating)}</span> ` : ''}${esc(item.text || '(بدون تعليق)')}</div>
+              <div class="adm-sub">${esc(item.author)} · على «${esc(p.title)}» · ${timeAgo(item.createdAt)}</div>
+            </div>
+            <button class="icon-btn" data-open="${p.id}" title="فتح المشروع" aria-label="فتح المشروع">↗</button>
+            <button class="icon-btn del" ${kind === 'q' ? `data-del-q="${item.id}"` : `data-del-r="${item.id}"`} data-pid="${p.id}" title="حذف" aria-label="حذف">🗑️</button>
+          </div>`).join('') || '<div class="muted-note">لا توجد أسئلة أو تقييمات بعد.</div>'}
+      </div>
+    </section>`;
+  body.parentElement.scrollTop = scroll;
+}
+/* ترجع رسالة بدل النموذج إذا المستخدم ما يقدر يقيّم أو يسأل */
+function reviewGate(p) {
+  const u = me();
+  if (!u) return loginPrompt('سجّل دخولك عشان تقيّم المشروع وتكتب ملاحظاتك');
+  if (u.id === p.ownerId) return '<div class="login-prompt"><span>🙌 هذا مشروعك — تابع تقييمات زملائك وملاحظاتهم هنا.</span></div>';
+  if (p.reviews.some(r => r.authorId === u.id)) return '<div class="login-prompt"><span>✅ قيّمت هذا المشروع. تقدر تحذف تقييمك وتكتب تقييماً جديداً.</span></div>';
+  return '';
+}
+function questionGate(p) {
+  const u = me();
+  if (!u) return loginPrompt('سجّل دخولك عشان تسأل صاحب المشروع');
+  if (u.id === p.ownerId) return '<div class="login-prompt"><span>🙌 هذا مشروعك — ردّ على أسئلة زملائك من القائمة تحت.</span></div>';
+  return '';
+}
+
+$('#authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, mode = f.dataset.mode, err = $('#authErr'), btn = $('#authSubmit');
+  const el = f.elements;
+  const v = { name: el.namedItem('name').value.trim(), major: el.namedItem('major').value.trim(),
+              email: el.namedItem('email').value.trim(), password: el.namedItem('password').value };
+  let msg = '';
+  if (mode === 'signup' && v.name.length < 2) msg = 'اكتب اسمك الكامل';
+  else if (mode === 'signup' && v.major.length < 2) msg = 'اختر تخصصك';
+  else if (mode !== 'reset' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) msg = 'البريد الإلكتروني غير صحيح';
+  else if (mode !== 'forgot' && v.password.length < 6) msg = 'كلمة المرور لازم تكون 6 أحرف على الأقل';
+  else if (mode === 'reset' && v.password !== el.namedItem('password2').value) msg = 'كلمتا المرور غير متطابقتين';
+  err.textContent = msg;
+  if (msg) return;
+  btn.disabled = true; btn.textContent = '⏳ لحظة...';
+  try {
+    if (mode === 'forgot') {
+      await AuthStore.resetPassword(v.email);
+      f.reset(); setAuthMode('login');
+      const m = $('#authMsg'); m.hidden = false;
+      m.textContent = '📧 لو الإيميل مسجّل عندنا، بيوصلك رابط لتغيير كلمة المرور خلال دقائق. لو ما لقيته، شيّك على مجلد الرسائل غير المرغوبة (Spam).';
+      return;
+    }
+    if (mode === 'reset') {
+      await AuthStore.updatePassword(v.password);
+      f.reset(); closeModal($('#authModal'));
+      toast('تم تغيير كلمة المرور بنجاح، وأنت الآن داخل حسابك ✅', '🔑');
+      return;
+    }
+    const next = pendingAction;
+    const u = mode === 'signup' ? await AuthStore.signUp(v) : await AuthStore.signIn(v);
+    f.reset();
+    if (u?.needsConfirm) {
+      setAuthMode('login');
+      const m = $('#authMsg'); m.hidden = false;
+      m.textContent = '📧 تم إنشاء حسابك! أرسلنا رابط تأكيد إلى بريدك — افتحه، ثم سجّل الدخول من هنا.';
+      return;
+    }
+    pendingAction = null;
+    closeModal($('#authModal'));
+    const first = u.name.split(' ')[0];
+    toast(mode === 'signup' ? `تم إنشاء حسابك، أهلاً ${first}! 🎉` : `أهلاً بعودتك يا ${first}! 👋`, '✨');
+    next?.();
+  } catch (ex) {
+    err.textContent = ex.message;
+  } finally {
+    btn.disabled = false; btn.textContent = AUTH_SUBMIT[f.dataset.mode];
+  }
+});
+
+AuthStore.onChange(async () => {
+  await DataStore.syncUser().catch(() => {});
+  renderAuthArea();
+  if (!isAdmin() && isOpen('#adminModal')) closeModal($('#adminModal'));
+  await render();
+  if (currentId && $('#detailsModal').classList.contains('open')) renderDetails(await DataStore.get(currentId));
+});
+renderAuthArea();
+
+/* =========================================================
+   INIT + deep links (#project-id)
+   ========================================================= */
+$('#appVersion').textContent = `الإصدار ${APP_VERSION}${ONLINE ? '' : ' · وضع تجريبي'}`;
+
+// 🔑 فتح نافذة "كلمة المرور الجديدة" لما يرجع الطالب من رابط الإيميل
+let recoveryShown = false;
+function showRecovery() {
+  if (recoveryShown) return;
+  recoveryShown = true;
+  openAuth('reset', '🔑 أهلاً من جديد! اختر كلمة مرور جديدة لحسابك.');
+}
+addEventListener('awesome:recovery', showRecovery);
+if (ONLINE && RECOVERY_LINK) AuthStore.onChange(u => { if (u) showRecovery(); });
+if (ONLINE && AUTH_LINK_ERROR && !RECOVERY_LINK) {
+  history.replaceState(null, '', location.pathname + location.search);
+  setTimeout(() => openAuth('forgot', '⏰ الرابط انتهت صلاحيته أو استُخدم من قبل. اطلب رابطاً جديداً من هنا.'), 400);
+}
+
+// 💬 زر الملاحظات (تيليجرام)
+(() => {
+  const user = FEEDBACK_TELEGRAM.trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?t(elegram)?\.me\//i, '').replace(/[/?#].*$/, '');
+  if (user === 'YOUR_TELEGRAM_USERNAME' || !/^[A-Za-z0-9_]{5,32}$/.test(user)) return console.info('Awesome: ضع اسم مستخدمك في FEEDBACK_TELEGRAM لإظهار زر الملاحظات');
+  $$('[data-feedback]').forEach(a => { a.href = `https://t.me/${user}`; a.hidden = false; });
+  let closed = false;
+  try { closed = localStorage.getItem('awesome:beta-bar-closed') === '1'; } catch (e) {}
+  $('#betaBar').hidden = closed;
+  $('#betaClose').addEventListener('click', () => {
+    $('#betaBar').hidden = true;
+    try { localStorage.setItem('awesome:beta-bar-closed', '1'); } catch (e) {}
+  });
+})();
+if (ONLINE) {
+  $('#demoNote').textContent = '🔒 حسابك محمي عبر Supabase — كلمة المرور مشفّرة ولا يطّلع عليها أحد.';
+  $('#resultsMeta').textContent = '⏳ جاري تحميل المشاريع...';
+} else if (SB_CONFIGURED) {
+  setTimeout(() => toast('تعذّر الاتصال بقاعدة البيانات — الموقع يعمل بالوضع التجريبي', '⚠️'), 600);
+}
+// أي خطأ غير متوقع (انقطاع إنترنت، صلاحيات...) يظهر للمستخدم كرسالة واضحة
+addEventListener('unhandledrejection', e => {
+  const m = e.reason?.message;
+  if (m) toast(m, '⚠️');
+});
+// تحديث لحظي من الزوار الآخرين
+addEventListener('awesome:remote', async () => {
+  await render({ quiet: true });
+  if (isOpen('#adminModal')) renderAdmin();
+  if (!currentId || !$('#detailsModal').classList.contains('open')) return;
+  const p = await DataStore.get(currentId);
+  if (!p) { closeModal($('#detailsModal')); return toast('هذا المشروع حذفه صاحبه', 'ℹ️'); }
+  const body = $('#detailsBody');
+  const typing = $$('textarea, input', body).some(x => x.value.trim()) || (body.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName));
+  if (!typing) renderDetails(p);
+});
+
+DataStore.syncUser().catch(() => {}).then(() => render()).then(() => {
+  const m = location.hash.match(/^#project-(.+)$/);
+  if (m) openDetails(decodeURIComponent(m[1]));
+});
+addEventListener('hashchange', () => {
+  const m = location.hash.match(/^#project-(.+)$/);
+  if (m && m[1] !== currentId) openDetails(decodeURIComponent(m[1]));
+});
+</script>
+</body>
+</html>
