@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Awesome — الإصدار v5.1 (2026-12-11): نسيت كلمة المرور + زر الملاحظات (تيليجرام) -->
+<!-- Awesome — الإصدار v5.2 (2026-12-14): تعديل المنشور + إغلاق النوافذ بزر الرجوع والسحب للأسفل -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -543,6 +543,13 @@ footer .logo{font-size:1.3rem}
 .adm-row .icon-btn{width:36px;height:36px;font-size:.95rem;flex-shrink:0}
 @media (max-width:760px){.admin-stats{grid-template-columns:repeat(2,1fr)}}
 
+/* v5.2: مقبض السحب على الجوال */
+@media (max-width:760px){
+  .modal-head{padding-top:22px}
+  .modal-head::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;border-radius:99px;background:var(--border);transform:translateX(-50%)}
+  .modal.dragging{transition:none!important}
+}
+
 /* =========================================================
    9) Responsive + Motion prefs
    ========================================================= */
@@ -831,7 +838,7 @@ footer .logo{font-size:1.3rem}
    الصق هنا بيانات مشروعك من: Project Settings ← API Keys / Data API
    لو تركتها فاضية، الموقع يشتغل بالوضع التجريبي (التخزين في المتصفح).
    ========================================================= */
-const APP_VERSION = 'v5.1';                          // رقم الإصدار (يظهر أسفل الموقع)
+const APP_VERSION = 'v5.2';                          // رقم الإصدار (يظهر أسفل الموقع)
 const FEEDBACK_TELEGRAM = 'KIRA_JKK';  // 💬 اسم مستخدمك في تيليجرام بدون @ (مثال: awesome_support)
 const SUPABASE_URL = 'https://jyldbhiheyztwpwuqtkm.supabase.co';            // مثال: https://abcdefgh.supabase.co
 const SUPABASE_KEY = 'sb_publishable_8rRuGt_OgAi8lIZxtqtoBQ_vKfP7aZw'; // يبدأ بـ sb_publishable_ (أو anon key القديم)
@@ -943,6 +950,13 @@ const LocalDataStore = (() => {
     async addReview(id, { author, authorId, rating, text }) {
       const p = find(id); const r = { id: uid(), author, authorId, rating, text, createdAt: Date.now() };
       p.reviews.unshift(r); persist(); return r;
+    },
+    async updateProject(id, data) {
+      const p = find(id); if (!p) throw new Error('المشروع غير موجود');
+      const u = LocalAuthStore.current();
+      if (!u || (u.id !== p.ownerId && !u.isAdmin)) throw new Error('ما عندك صلاحية لهذا الإجراء');
+      p.title = data.title; p.description = data.description; p.tags = data.tags || []; p.url = data.url || '';
+      persist(); return p;
     },
     async removeProject(id) {
       cache = cache.filter(p => p.id !== id); delete myClaps[id]; persist(); persistClaps();
@@ -1231,6 +1245,12 @@ const SupaDataStore = () => {
       must(await sb.from('reviews').insert({ project_id: id, rating, text: text || '' }).select('id'));
       return fetchOne(id);
     },
+    async updateProject(id, data) {
+      must(await sb.from('projects').update({
+        title: data.title, description: data.description, tags: data.tags || [], url: data.url || null
+      }).eq('id', id).select('id'));
+      return fetchOne(id);
+    },
     async removeProject(id) {
       must(await sb.from('projects').delete().eq('id', id).select('id'));
       cache = cache.filter(p => p.id !== id); delete myClaps[id];
@@ -1479,16 +1499,29 @@ async function copyLink(id) {
    MODALS
    ========================================================= */
 let pendingAction = null, confirmResolve = null;
+/* زر الرجوع في الجهاز يقفل النافذة بدل ما يطلع من الموقع */
+const modalStack = []; let ignorePop = 0;
+/* swapNext: انتقال مباشر من نافذة لنافذة (التفاصيل ⇄ التعديل) بدون إضافة خطوة جديدة في سجل المتصفح */
+let swapNext = false;
 function openModal(el) {
   el._lastFocus = document.activeElement;
+  if (!modalStack.includes(el)) {
+    modalStack.push(el);
+    if (swapNext) { swapNext = false; history.replaceState({ awModal: el.id }, '', location.href); }
+    else history.pushState({ awModal: el.id }, '', location.href);
+  }
   el.classList.add('open'); document.body.classList.add('locked');
   setTimeout(() => {
     const target = [...el.querySelectorAll('[data-autofocus],input:not([type=radio]),textarea,.close-btn')].find(x => x.offsetParent !== null);
     target?.focus({ preventScroll: true });
   }, 80);
 }
-function closeModal(el) {
+function closeModal(el, fromPop) {
+  if (el.id === 'addModal' && editingId && !fromPop) swapNext = true;   // رجوع لنافذة التفاصيل بدون خطوة جديدة
+  const mi = modalStack.indexOf(el);
+  if (mi > -1) { modalStack.splice(mi, 1); if (!fromPop && !swapNext) { ignorePop++; history.back(); } }
   el.classList.remove('open');
+  if (el.id === 'addModal' && editingId) { const id = editingId; editingId = null; setAddMode(false); openDetails(id); }
   if (!$$('.overlay.open').length) document.body.classList.remove('locked');
   if (el.id === 'detailsModal') {
     currentId = null;
@@ -1501,6 +1534,43 @@ function closeModal(el) {
 $$('.overlay').forEach(o => {
   o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) closeModal(o); });
 });
+addEventListener('popstate', () => {
+  if (ignorePop > 0) { ignorePop--; return; }
+  const top = modalStack[modalStack.length - 1];
+  if (top) closeModal(top, true);
+});
+
+/* السحب للأسفل لإغلاق النافذة (الجوال) */
+function enableSwipeClose(overlay) {
+  const modal = overlay.querySelector('.modal'); if (!modal) return;
+  let y0 = 0, dy = 0, t0 = 0, on = false;
+  modal.addEventListener('touchstart', e => {
+    on = false; dy = 0;
+    if (innerWidth > 760 || e.touches.length !== 1 || modal.scrollTop > 0) return;
+    if (e.target.closest('input,textarea,select')) return;
+    y0 = e.touches[0].clientY; t0 = Date.now(); on = true;
+  }, { passive: true });
+  modal.addEventListener('touchmove', e => {
+    if (!on) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy <= 0 || modal.scrollTop > 0) { if (dy <= 0) { modal.style.transform = ''; modal.classList.remove('dragging'); } return; }
+    if (e.cancelable) e.preventDefault();
+    modal.classList.add('dragging'); modal.style.transform = `translateY(${dy}px)`;
+  }, { passive: false });
+  const end = () => {
+    if (!on) return; on = false;
+    const fast = dy / Math.max(1, Date.now() - t0) > 0.6;
+    modal.classList.remove('dragging');
+    if (dy > 110 || (fast && dy > 40)) {
+      modal.style.transition = 'transform .22s ease-out'; modal.style.transform = 'translateY(105%)';
+      setTimeout(() => { closeModal(overlay); modal.style.transition = ''; modal.style.transform = ''; }, 200);
+    } else { modal.style.transform = ''; }
+    dy = 0;
+  };
+  modal.addEventListener('touchend', end); modal.addEventListener('touchcancel', end);
+}
+$$('.overlay').forEach(enableSwipeClose);
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const open = $$('.overlay.open').pop(); if (open) closeModal(open); }
   if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
@@ -1510,9 +1580,33 @@ document.addEventListener('keydown', e => {
 
 /* ---------- Add Project ---------- */
 const addForm = $('#addForm');
+let editingId = null;
+function setAddMode(editing) {
+  $('#addTitle').textContent = editing ? '✏️ تعديل المنشور' : '✨ أضف إنجازك';
+  $('#addForm button[type=submit]').textContent = editing ? '💾 احفظ التعديلات' : '🚀 انشر المشروع';
+  $$('input[name="category"]', addForm).forEach(i => { i.disabled = editing; });
+  $('#asUser').hidden = editing;
+  if (!editing) { addForm.reset(); $('#descCounter').textContent = '0 / 800'; }
+}
+async function openEdit(id) {
+  const p = await DataStore.get(id);
+  if (!p || !isMine(p.ownerId)) return;
+  if (isOpen('#detailsModal')) { swapNext = true; closeModal($('#detailsModal')); }
+  editingId = id; setAddMode(true);
+  addForm.elements.category.value = p.category;
+  addForm.elements.title.value = p.title;
+  addForm.elements.tags.value = (p.tags || []).join(', ');
+  addForm.elements.description.value = p.description;
+  addForm.elements.url.value = p.url || '';
+  $('#descCounter').textContent = `${p.description.length} / 800`;
+  $$('[data-err]').forEach(el => el.textContent = '');
+  openModal($('#addModal'));
+}
 function openAdd() {
   requireAuth(() => {
     const u = me();
+    if (editingId) { editingId = null; }
+    setAddMode(false);
     $('#asUser').innerHTML = `${avatar(u.name, true)}<div><strong>سيُنشر باسم ${esc(u.name)}</strong><span style="color:var(--soft)">${esc(u.major)}</span></div>`;
     openModal($('#addModal'));
   }, 'سجّل دخولك أو أنشئ حساباً عشان تنشر إنجازك باسمك ✨');
@@ -1548,7 +1642,16 @@ addForm.addEventListener('submit', async e => {
     addForm.elements[keys[0]].focus();
     return;
   }
-  if (!me()) { closeModal($('#addModal')); return openAuth('login', 'انتهت جلستك، سجّل دخولك مرة ثانية'); }
+  if (!me()) { editingId = null; closeModal($('#addModal')); return openAuth('login', 'انتهت جلستك، سجّل دخولك مرة ثانية'); }
+  if (editingId) {
+    const id = editingId;
+    try { await DataStore.updateProject(id, data); }
+    catch (ex) { return toast(ex.message, '⚠️'); }
+    closeModal($('#addModal'));   // يرجع لنافذة المشروع تلقائياً
+    await render();
+    toast('تم حفظ التعديلات ✅', '✏️');
+    return;
+  }
   const p = await DataStore.add(data, me());
   addForm.reset(); $('#descCounter').textContent = '0 / 800';
   closeModal($('#addModal'));
@@ -1564,11 +1667,11 @@ addForm.addEventListener('submit', async e => {
 let currentId = null;
 async function openDetails(id) {
   const p = await DataStore.get(id);
-  if (!p) return toast('المشروع غير موجود', '⚠️');
+  if (!p) { if (swapNext) { swapNext = false; ignorePop++; history.back(); } return toast('المشروع غير موجود', '⚠️'); }
   currentId = id;
   renderDetails(p);
-  history.replaceState(null, '', `#project-${id}`);
   if (!$('#detailsModal').classList.contains('open')) openModal($('#detailsModal'));
+  history.replaceState(history.state, '', `#project-${id}`);
 }
 
 function renderDetails(p) {
@@ -1595,6 +1698,7 @@ function renderDetails(p) {
         ${p.url ? `<a class="btn ${isGrad ? 'btn-mint' : 'btn-primary'}" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${isGrad ? '🧪 افتح المشروع وجرّبه' : '🔗 شاهد العرض / الكود'} ↗</a>` : ''}
         <button class="btn btn-ghost" data-copy="${p.id}">📋 نسخ الرابط</button>
         ${isAdmin() ? `<button class="btn btn-ghost" data-pin="${p.id}">${p.pinned ? '📍 إلغاء التثبيت' : '📌 تثبيت في الأعلى'}</button>` : ''}
+        ${isMine(p.ownerId) ? `<button class="btn btn-ghost" data-edit="${p.id}">✏️ تعديل المنشور</button>` : ''}
         ${canDelete(p.ownerId) ? `<button class="btn btn-danger-ghost" data-del-project="${p.id}">🗑️ ${isMine(p.ownerId) ? 'حذف المشروع' : 'حذف (إدارة)'}</button>` : ''}
       </div>
     </div>
@@ -1716,6 +1820,7 @@ document.addEventListener('click', e => {
   const tab = t.closest('[data-auth-tab]'); if (tab) return setAuthMode(tab.dataset.authTab);
   const pt = t.closest('[data-pass-toggle]');
   if (pt) { const i = $('#aPass'); i.type = i.type === 'password' ? 'text' : 'password'; pt.textContent = i.type === 'password' ? '👁' : '🙈'; return; }
+  const ed = t.closest('[data-edit]'); if (ed) return openEdit(ed.dataset.edit);
   const dp = t.closest('[data-del-project]'); if (dp) return deleteProject(dp.dataset.delProject);
   const dq = t.closest('[data-del-q]'); if (dq) return deleteQuestion(dq.dataset.delQ, dq.dataset.pid || currentId);
   const dr = t.closest('[data-del-r]'); if (dr) return deleteReview(dr.dataset.delR, dr.dataset.pid || currentId);
